@@ -38,7 +38,8 @@ Senior software developer and P.Eng. with over 20 years of experience. Recent fo
 
 - Designed self-service S3-compatible bucket provisioning for Kubernetes on Ceph, using Crossplane and OIDC.
 - Prototype provisioned each bucket in 2 minutes and was demoed at an internal milestone before hand-off.
-- Built the test-first onboarding workflow and three GitHub Copilot skills that automate cluster upgrades and onboarding.
+- Built the tenant onboarding workflow using test-driven development.
+- Wrote three GitHub Copilot skills that automate cluster upgrades and tenant onboarding.
 - Turned architects' notes into tested Ceph build scripts and documentation, and solved local-registry image pulls.
 - Implemented Ruby automation for Ceph deployments and about 14 upgrade paths, deployed to customer sites.
 - Built Ceph RBD CSI block storage support from spike to customer delivery, with tenant-prefixed volumes.
