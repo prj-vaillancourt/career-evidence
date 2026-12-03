@@ -99,6 +99,7 @@ Senior software developer and P.Eng. with over 20 years of experience. Recent fo
 ## Credentials
 
 - P.Eng. | Professional Engineers Ontario
+- Security clearances (previously held) | Government of Canada Top Secret, NATO Secret
 
 ## Languages
 
