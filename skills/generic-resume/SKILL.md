@@ -1,0 +1,214 @@
+---
+name: "generic-resume"
+description: "Build the user's generic (untargeted) master resume from the expertise database as a schema-structured Markdown file a formatting skill can render, with claims traced to entry IDs."
+---
+
+# Generic resume
+
+Produces the user's general-purpose resume: the version sent when there is no specific posting, and the baseline that targeted resumes are cut from. Output is content only: a Markdown file that follows the schema in "Output" below, with no visual design. A separate formatting skill turns it into the finished document, so the file must carry everything that skill needs and nothing it has to guess.
+
+## Inputs
+
+- `claude/expertise-database.md` in the Resume Builder project: the only source of evidence. Read it in full with the Projects tool every run; it changes often.
+- `claude/development-plan.md` is NOT evidence. Never use it for claims (gaps and goals are not experience).
+- Personal details (name, email, phone, city, LinkedIn, GitHub) are deliberately not stored in the database. Use placeholders unless the user gives them in the conversation. Never save real contact details to the project: the saved file keeps placeholders, and the user fills them in their own copy (or the formatter receives them in the conversation).
+
+## Non-negotiable rules
+
+Obey section 1 of the database ("Rules for the resume agent") in full. The ones most often broken when writing bullets:
+
+- Every bullet traces to one or more entry IDs. No claim without an entry.
+- Claim only what `what_i_did`, `how` or `technical_depth` says. Do not move claims between entries, and do not carry job-level notes into individual claims.
+- Match verbs to the ratings. Involvement 1-2 / contributor: "contributed to", "helped", "worked on". Involvement 4-5 / technical owner: "designed", "built", "led", "owned". Directing others: "led", "managed". Never write "owned" or "led" for a contributor entry.
+- No proficiency words ("expert", "advanced", "deep expertise", "mastery"): expertise is not assessed.
+- Skills marked (familiarity) go only in a "Familiar with" line, never in bullets or core skills.
+- Rejected, cancelled, shelved or replaced work is never shown as adopted. It may appear only framed honestly (an evaluation, a proposal, a recommendation backed by research).
+- Numbers: use only those in `scale_and_outcome` and keep their marker. (estimate) or "recalled" figures get "about" or "over"; (measured) can be stated plainly. Never invent metrics, percentages or user counts. A bullet without a number is fine; a fake number is not.
+- No public cloud claims (AWS, GCP, Azure). S3 and STS were compatible APIs on self-hosted infrastructure; write "S3-compatible" and "on-premises".
+- Confidentiality: no customer names, sites, internal code names or classified detail. Employers and public products (Hullo, Zip.ca) may be named.
+- Status matters: JOB1-001 was a prototype demoed at an internal milestone and handed off; do not say it shipped or reached production.
+
+## Content decisions (researched December 2026)
+
+- Reverse-chronological. No functional or skills-only layout.
+- Two pages maximum. Canadian employers accept two pages for experienced candidates; page 1 must carry the header, summary, skills and the most recent role.
+- Canadian conventions: no photo, age, date of birth, marital status or SIN. Canadian spelling (behaviour, centre, licence). State official languages (French and English).
+- Detail fades with age: full bullets for roughly the last 15 years, one line per role before that, co-op terms covered by the degree line. Going far back invites age bias and adds little.
+- Bullet pattern: strong past-tense verb + what was built or fixed + result or scope, with one or two key technologies. Put technology names inside bullets too, not only in the skills list, because ATS and readers both look for them in context.
+
+## Short, punchy bullets
+
+The reader skims each bullet in a few seconds. Write for that.
+
+- Aim for 15-18 words per bullet, one printed line. Go up to 25 words only when cutting would lose real evidence or impact. Never exceed 25.
+- One point per bullet. When an entry has two strong points, write two short bullets rather than one long one.
+- Lead with the verb and the result. Do not bury the outcome in a trailing clause.
+- At most 2 technology names per bullet. The rest belong in Core Skills. No parenthetical tool lists.
+- Cut filler: "in order to", "including", "various", "responsible for", "helped to", "was able to", and context the sub-heading already gives.
+- Drop the how unless the how is the achievement.
+
+Example, too long (44 words): "Designed and prototyped self-service S3-compatible bucket provisioning for multitenant Kubernetes applications on Ceph, using Crossplane with the OpenTofu provider, Keycloak OIDC trust and STS AssumeRoleWithWebIdentity; the prototype provisioned each bucket in 2 minutes and was demoed at an internal milestone before hand-off for adoption."
+Better, as two bullets (13 and 14 words):
+- "Designed self-service S3-compatible bucket provisioning for Kubernetes on Ceph, using Crossplane and OIDC."
+- "Prototype provisioned each bucket in 2 minutes and was demoed at an internal milestone."
+
+## Plain English, no AI style
+
+Write the way a clear human engineer writes, in short everyday words.
+
+- No em dashes or en dashes as punctuation. Hyphens inside words (S3-compatible, on-premises) and date ranges are fine.
+- No semicolons. Use two sentences or two bullets instead.
+- No colons inside sentences. Colons are allowed only where the schema needs them (the "Group name:" lines in Core Skills and the "- key: value" lines).
+- Strong resume words (leveraged, spearheaded, streamlined, orchestrated, robust, seamless and similar) are allowed in moderation, as the user prefers: each word at most once, and no more than 3 of them in the whole resume. Simple verbs (built, designed, fixed, made, led, wrote, cut, moved, found, ran) stay the default.
+- Such words must still match the evidence. Spearheaded and orchestrated mean leading, so use them only for involvement 4-5 or directing others. Robust and seamless are claims about quality, so use them only when the entry backs them (for example "very few issues in the field").
+- Never use words that read as AI filler and add nothing on a resume: delve, showcasing, synergy, holistic, pivotal, tapestry, testament, landscape, realm.
+- No rule-of-three padding ("fast, reliable and scalable") unless all three are backed by entries.
+- Past tense throughout (the JSI role ended 2026-11-30).
+- Content only: no tables, columns, icons, skill bars or graphics in the resume content (they break ATS parsing). Visual design belongs to the formatting skill.
+
+## Structure and budget
+
+Target about 550-750 words of resume text. Shorter is better when nothing of substance is lost.
+
+1. **Header** (front matter): name with P.Eng., contact placeholders.
+2. **Headline** (front matter): one line, role plus 2-3 themes, e.g. "Senior Software Developer | Kubernetes and Storage Platforms | Performance and Troubleshooting". Derive from the strongest recent evidence; offer the user 2-3 options.
+3. **Summary**: 2-3 short sentences, 45 words maximum, each sentence 18 words or fewer. A summary, not an essay. Open with identity and years (count from 2005), then the dominant recent themes, then one line combining leadership (management and team lead experience exists) with one distinguishing trait backed by entries (for example measured performance work or customer-site troubleshooting). No tool lists (Core Skills holds those) and no project descriptions (bullets hold those). No cliches ("results-driven", "passionate", "team player").
+   Example shape (37 words): "Senior developer and P.Eng. with over 20 years of experience. Recent focus is on-premises Kubernetes and Ceph storage platforms and their automation. Former development manager with a record of measured performance gains and hard customer-site fixes." Back every phrase with entries.
+4. **Core Skills**: 4-6 grouped lines, about 25-35 skills total, most recent and most used first. Suggested groups: Languages; Cloud-native and infrastructure; Storage; Observability and security; Practices; Leadership. Pick from the skills index weighted by last-used year and number of entries. Add a final "Familiar with" line only if it helps.
+5. **Experience**:
+   - **JSI**, Senior Software Developer, 2016-04 to 2026-11: 7-10 short bullets. Because it is one title over ten years, you may group bullets under 2-3 short theme sub-headings without dates (for example storage platform; AI infrastructure and security; data and collection systems). Cover breadth across chapters, weighted to the last 3 years.
+   - **Mitel**, note "formerly prairieFyre", 2011-03 to 2016-03, with roles Development Manager (2015-03 to 2016-03), Technical Team Leader (2012-05 to 2015-02), Senior Software Developer (2011-03 to 2012-04); 4-6 short bullets across the roles.
+   - **Beyond 20/20**, Software Developer, 2009-07 to 2011-02: 2 bullets.
+   - **Macadamian**, Software Developer, 2006-12 to 2009-06: 2-3 bullets.
+6. **Earlier Experience**: one line each for Versatel Networks (2006) and Momentous (2005). No bullets.
+7. **Education**: B.A.Sc. Software Engineering (Co-operative Program), University of Ottawa. Ask whether to show the year (2005); default to omitting it.
+8. **Credentials**: P.Eng., Professional Engineers Ontario (valid while the licence is held; renewal due 2027-02-28). Security clearances: their current status is an open lead. Ask the user before including. If the status is unconfirmed, list them as "Security clearances (previously held)", which stays true either way (user's choice, 2026-12-02), and keep the status question in the open items. Leave them out only if the user says so.
+9. **Languages**: English, French.
+10. **Projects** (optional, 1-3 lines): only side projects with recorded facts (Retro Fit - Zordak's Revenge, published Android game; Resume Builder). Keep claims to what section 5 of the database states.
+
+Do not use behavioural-only entries (JOB1-019, JOB2-006, JOB3-007) on the resume; they are interview stories.
+
+## Selecting entries for a generic resume
+
+With no posting to match, choose entries that best show the user's overall profile. Score each candidate entry informally on:
+
+- recency (last 5 years weigh most);
+- involvement 4-5, technical owner, independent or directing others;
+- outcome strength: delivered to customers, a measured figure, or adoption of the user's solution;
+- theme coverage: the set as a whole should show platform and infrastructure work, hands-on development, troubleshooting and performance, and leadership, without three bullets saying the same thing.
+
+Merge closely related entries into one bullet only when the merged bullet still fits the bullet limits (for example a parent epic and its children), citing all IDs. Otherwise split them into short bullets, or keep the stronger entry and drop the other. Prefer entries whose `gaps_or_notes` say the user wants them highlighted. Respect notes that say "keep light" by giving them a short clause at most.
+
+## Process
+
+1. Read the database. Note its "Last updated" date.
+2. Ask in one short message only for what is missing and blocking: headline choice, clearance status, whether to show the graduation year. If the user is not around, pick the best headline, omit clearances and the year, and list them as open items.
+3. Shortlist entries per job with the scoring above. Draft summary, skills and bullets within the budget.
+4. Verify every bullet against its entries, one by one: verbs match the ratings, numbers carry the right qualifier, nothing comes from another entry or from the development plan, no familiarity skill appears, nothing confidential. Fix or drop anything that fails.
+5. Count words: the total, the summary, and every bullet one by one. Rewrite or split any bullet over 18 words unless the extra words carry real evidence, and any bullet over 25 words without exception. Then, if over the total budget, trim the oldest and weakest bullets first.
+6. Style pass: search the resume text for dashes used as punctuation, semicolons, colons inside sentences and the AI filler words, and fix every hit. Count the strong resume words and cut any repeats or any beyond 3. Reread each bullet as a skimming recruiter would. If its point is not clear from the first six words, rewrite it.
+7. Write both output files, check the resume file against the schema (front matter keys present, section names exact, dates in YYYY-MM), save both to the project with the Projects tool, then present the resume in the chat.
+
+## Output
+
+Two files in the project, both replaced on each run:
+
+- `claude/resume-generic.md`: the resume only, in the schema below. Nothing else goes in this file, so a formatter can render all of it.
+- `claude/resume-generic-trace.md`: the evidence trace, open items and selection notes.
+
+### Resume file schema (resume-md/1)
+
+The formatting skill relies on this contract. Keep section names, order and field names exactly as shown. Omit an optional section entirely rather than leaving it empty. Placeholders are written in square brackets, for example `[email]`, so the formatter can flag them. Text in parentheses after a line below is an explanation for you, not output.
+
+```markdown
+---
+schema: resume-md/1
+variant: generic
+generated: YYYY-MM-DD
+database_updated: YYYY-MM-DD
+locale: en-CA
+page_target: 2
+name: "[Full name]"
+credentials: "P.Eng."
+headline: "Senior Software Developer | Theme | Theme"
+contact:
+  location: "[City, ON]"
+  email: "[email]"
+  phone: "[phone]"
+  linkedin: "[LinkedIn URL]"
+  github: "[GitHub URL]"
+---
+
+## Summary
+
+One paragraph, 2-3 short sentences, 45 words maximum.
+
+## Core Skills
+
+- Group name: skill, skill, skill
+- Group name: skill, skill
+- Familiar with: skill, skill        (optional, always last)
+
+## Experience
+
+### Employer name
+
+- title: Senior Software Developer
+- dates: 2016-04 to 2026-11
+- location: [City, ON]               (optional)
+- note: formerly prairieFyre          (optional, short)
+
+#### Theme sub-heading               (optional; only to group bullets)
+
+- Bullet.
+- Bullet.
+
+### Employer with several roles
+
+- dates: 2011-03 to 2016-03
+- note: formerly prairieFyre
+- roles:
+  - Development Manager | 2015-03 to 2016-03
+  - Technical Team Leader | 2012-05 to 2015-02
+  - Senior Software Developer | 2011-03 to 2012-04
+
+- Bullet.
+
+## Earlier Experience
+
+- Title | Employer | 2006-01 to 2006-11 | One-line description.
+
+## Education
+
+- B.A.Sc. Software Engineering (Co-operative Program) | University of Ottawa | 2005   (drop the year field when hidden)
+
+## Credentials
+
+- P.Eng. | Professional Engineers Ontario
+
+## Languages
+
+- English, French
+
+## Projects
+
+- Name | One-line description.
+```
+
+Schema rules:
+
+- `contact` keys are listed in display order; omit a key the user does not want shown.
+- Dates always as `YYYY-MM` (or `YYYY` where only the year is known), ranges as `START to END`; use `present` only for a current role. The formatter chooses how dates are displayed.
+- Experience entries newest first. Under each `###`, the block of `- key: value` lines comes first, then a blank line, then any `####` sub-headings and bullets. A single-title job has `title`; a multi-role job has `roles` instead.
+- Bullets are single lines starting with "- " and ending with a period.
+- Plain Markdown text inside sections: no bold, italics, links, tables, emoji, HTML, comments or entry IDs. Separators inside a line are " | ".
+
+### Trace file
+
+`claude/resume-generic-trace.md` holds:
+
+1. **Evidence trace**: a table mapping the headline, every summary claim and every bullet to entry IDs, with any qualifier used (about, over, measured).
+2. **Open items**: placeholders to fill, questions for the user, and strong material left out for lack of evidence (candidates for the grill interview or more database work).
+3. **Selection notes**: two or three lines on what was emphasized and what was left out, and why.
+
+In the chat, show the resume content, the selection notes and the open items. Offer next steps: revise wording, or run the formatting skill.
