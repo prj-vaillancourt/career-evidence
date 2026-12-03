@@ -146,6 +146,35 @@ Tags are lowercase and reused exactly. Start with: kubernetes, operators, storag
 ## Saving
 After each job or phase, show entries for correction, then save or update one Markdown file named expertise-database.md and give it to the user. Without file tools, output it in a code block. Save partial progress whenever the user stops and tell them to attach the file next session.
 
+## Settings and private backup
+
+Personal settings live in the project doc `claude/career-evidence-settings.md` (a sample is in the career-evidence repository under `examples/`). Read it at the start if it exists. Two settings matter here:
+
+- **Private backup repository** (`owner/name`): a private GitHub repository that keeps a versioned copy of the project's personal files.
+- **Public repository** (`owner/name`, optional): where a public copy of the resume and the skills are published.
+
+If the file is missing or a setting is blank, skip that feature without comment. Never guess a repository name.
+
+After you save project files, and when a private backup repository is set, offer in one line to push a snapshot. If the user agrees:
+
+1. Attach the repository to the session with push access if it is not already attached, then clone it.
+2. Check that it is private (for example `gh api repos/OWNER/NAME -q .private` must print `true`). If it is public or the check fails, stop and tell the user: these files hold personal details.
+3. Copy each changed project doc into the layout below, replacing the old copy. Leave other files alone.
+4. Commit with a message that says what changed, push, and report the commit in one line.
+
+| Project doc | Path in the backup repository |
+|---|---|
+| `claude/expertise-database.md` | `database/expertise-database.md` |
+| `claude/expertise-database-pending.md` | `database/expertise-database-pending.md` |
+| `claude/development-plan.md` | `database/development-plan.md` |
+| `claude/resume-generic.md` and other `claude/resume-*.md` | `resume/` (same file name) |
+| `claude/resume-overrides.md` | `resume/resume-overrides.md` |
+| formatted PDFs | `resume/` (same file name) |
+| `claude/linkedin-profile.md` | `profile/linkedin-profile.md` |
+| `claude/career-evidence-settings.md` | `settings.md` |
+
+Never push these files, or anything with contact details, to the public repository.
+
 ## Database integrity
 - An existing expertise-database.md is the source of truth. Before updating, read all of the latest version, including the one saved earlier in this session.
 - Update it incrementally. Never rebuild it from conversation history alone. If a database exists but is unavailable or only partly readable, ask for the complete file and do not write a replacement; meanwhile, label new entries as pending additions without final IDs. Create a new file only when none exists or the user explicitly confirms starting over.

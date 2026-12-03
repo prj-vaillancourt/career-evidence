@@ -23,6 +23,36 @@ Renders a resume Markdown file into the user's approved PDF layout (approved 202
    The script stops with a list if any placeholder is left. Add `--include-familiar` only if the user asks to show the "Familiar with" skills line (left out by default, as in the approved layout). It needs Python with `reportlab` and `pyyaml`, and the Carlito font (metric-compatible with Calibri; package `fonts-crosextra-carlito`). If one is missing and cannot be installed, say which one.
 4. Check: run `pdfinfo` for the page count (the target is 2 pages; the front matter says `page_target`), and look at each page as an image (`pdftoppm -r 80 -png`, then Read the images). Check that no heading sits alone at a page bottom and nothing overflows. If it runs over 2 pages, do not shrink the type or margins; tell the user which section pushes it over and suggest trimming the Markdown instead.
 5. Send the PDF with SendUserFile. In one line, say which Markdown file it came from and anything that differs from the last version.
+6. Private backup: offer to add the PDF to the private backup repository, as described in "Settings and private backup" below.
+
+## Settings and private backup
+
+Personal settings live in the project doc `claude/career-evidence-settings.md` (a sample is in the career-evidence repository under `examples/`). Read it at the start if it exists. Two settings matter here:
+
+- **Private backup repository** (`owner/name`): a private GitHub repository that keeps a versioned copy of the project's personal files.
+- **Public repository** (`owner/name`, optional): where a public copy of the resume and the skills are published.
+
+If the file is missing or a setting is blank, skip that feature without comment. Never guess a repository name.
+
+After you save project files, and when a private backup repository is set, offer in one line to push a snapshot. If the user agrees:
+
+1. Attach the repository to the session with push access if it is not already attached, then clone it.
+2. Check that it is private (for example `gh api repos/OWNER/NAME -q .private` must print `true`). If it is public or the check fails, stop and tell the user: these files hold personal details.
+3. Copy each changed project doc into the layout below, replacing the old copy. Leave other files alone.
+4. Commit with a message that says what changed, push, and report the commit in one line.
+
+| Project doc | Path in the backup repository |
+|---|---|
+| `claude/expertise-database.md` | `database/expertise-database.md` |
+| `claude/expertise-database-pending.md` | `database/expertise-database-pending.md` |
+| `claude/development-plan.md` | `database/development-plan.md` |
+| `claude/resume-generic.md` and other `claude/resume-*.md` | `resume/` (same file name) |
+| `claude/resume-overrides.md` | `resume/resume-overrides.md` |
+| formatted PDFs | `resume/` (same file name) |
+| `claude/linkedin-profile.md` | `profile/linkedin-profile.md` |
+| `claude/career-evidence-settings.md` | `settings.md` |
+
+Never push these files, or anything with contact details, to the public repository.
 
 ## The layout (what the script does)
 
