@@ -9,7 +9,7 @@ Renders a resume Markdown file into the user's approved PDF layout (approved 202
 
 ## Inputs
 
-- The resume Markdown in the Resume Builder project, read with the Projects tool. Default: `claude/resume-generic.md`. If the user names a targeted resume (another `claude/resume-*.md` file in the resume-md/1 schema), use that one.
+- The resume Markdown in the user's Claude project, read with the Projects tool. Default: `claude/resume-generic.md`. If the user names a targeted resume (another `claude/resume-*.md` file in the resume-md/1 schema), use that one.
 - `claude/resume-overrides.md`, only for its Contact details table (see step 2).
 
 ## Process
