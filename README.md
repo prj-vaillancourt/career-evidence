@@ -60,6 +60,10 @@ Start with `expertise-interview` and your old resume. It takes several sessions 
 
 My real expertise database is not in this repository. It holds the detailed record of every job, including notes that are only useful to me. The sample in `examples/` shows the same format with made-up data.
 
+## License
+
+The skills and the sample database are under the MIT License (see `LICENSE`). The resume in `resume/` is personal and not covered.
+
 ## About
 
 Built by Pierre Vaillancourt, P.Eng., a senior software developer working on Kubernetes, storage platforms and AI-assisted development. [LinkedIn](https://www.linkedin.com/in/pierrevaillancourt/)
