@@ -9,7 +9,7 @@ Produces the user's general-purpose resume: the version sent when there is no sp
 
 ## Inputs
 
-- `claude/expertise-database.md` in the Resume Builder project: the only source of evidence. Read it in full with the Projects tool every run; it changes often.
+- `claude/expertise-database.md` in the user's Claude project: the only source of evidence. Read it in full with the Projects tool every run; it changes often.
 - `claude/resume-overrides.md` in the same project: the user's hand edits and standing choices. Read it every run if it exists. It has four tables: Contact details (the user's name and contact information; fill the resume header from it), Kept lines (use each line exactly as written, in its section, if its entry IDs still support it; if not, do not use it and flag it in the open items), Avoid (words or phrasings never to use) and Choices (decisions already made, such as headline, clearances, graduation year and what the public copy shows). Overrides govern wording and choices only. They never add a claim the database does not support.
 - `claude/development-plan.md` is NOT evidence. Never use it for claims (gaps and goals are not experience).
 - Personal details (name, email, phone, city, LinkedIn, GitHub) are deliberately not stored in the database. They live in the Contact details table of `claude/resume-overrides.md`, which stays in the private project. Fill the header from that table. Never output square-bracket placeholders such as `[email]`. If a value is missing from the table, ask the user for it, save it to the table, then use it. Public copies show only the contact fields the Choices table allows.
@@ -27,13 +27,13 @@ Obey section 1 of the database ("Rules for the resume agent") in full. The ones 
 - Numbers: use only those in `scale_and_outcome` and keep their marker. (estimate) or "recalled" figures get "about" or "over"; (measured) can be stated plainly. Never invent metrics, percentages or user counts. A bullet without a number is fine; a fake number is not.
 - No public cloud claims (AWS, GCP, Azure). S3 and STS were compatible APIs on self-hosted infrastructure; write "S3-compatible" and "on-premises".
 - Confidentiality: no customer names, sites, internal code names or classified detail. Employers and public products (Hullo, Zip.ca) may be named.
-- Status matters: JOB1-001 was a prototype demoed at an internal milestone and handed off; do not say it shipped or reached production.
+- Status matters: describe prototypes, lab work, evaluations and internal demos as what they were (from each entry's `usage` and `status`). Never say they shipped or reached production.
 
 ## Content decisions (researched December 2026)
 
 - Reverse-chronological. No functional or skills-only layout.
-- Two pages maximum. Canadian employers accept two pages for experienced candidates; page 1 must carry the header, summary, skills and the most recent role.
-- Canadian conventions: no photo, age, date of birth, marital status or SIN. Canadian spelling (behaviour, centre, licence). State official languages (French and English).
+- Two pages maximum for experienced candidates, one page for early-career ones. Page 1 must carry the header, summary, skills and the most recent role.
+- Follow the conventions of the country the user applies in, set by `locale` in the front matter. If unknown, ask once and record it under Choices in the overrides. Canada (en-CA): no photo, age, date of birth, marital status or SIN; Canadian spelling (behaviour, centre, licence); list the official languages spoken. United States (en-US): no photo, age or date of birth; US spelling.
 - Detail fades with age: full bullets for roughly the last 15 years, one line per role before that, co-op terms covered by the degree line. Going far back invites age bias and adds little.
 - Bullet pattern: strong past-tense verb + what was built or fixed + result or scope, with one or two key technologies. Put technology names inside bullets too, not only in the skills list, because ATS and readers both look for them in context.
 
@@ -64,30 +64,29 @@ Write the way a clear human engineer writes, in short everyday words.
 - Such words must still match the evidence. Spearheaded and orchestrated mean leading, so use them only for involvement 4-5 or directing others. Robust and seamless are claims about quality, so use them only when the entry backs them (for example "very few issues in the field").
 - Never use words that read as AI filler and add nothing on a resume: delve, showcasing, synergy, holistic, pivotal, tapestry, testament, landscape, realm.
 - No rule-of-three padding ("fast, reliable and scalable") unless all three are backed by entries.
-- Past tense throughout (the JSI role ended 2026-11-30).
+- Past tense for past roles. Present tense only for a current role (dates ending in `present`).
 - Content only: no tables, columns, icons, skill bars or graphics in the resume content (they break ATS parsing). Visual design belongs to the formatting skill.
 
 ## Structure and budget
 
 Target about 550-750 words of resume text. Shorter is better when nothing of substance is lost.
 
-1. **Header** (front matter): name with P.Eng., contact details from the overrides Contact details table.
+1. **Header** (front matter): name, credentials (such as a professional licence) if any, and contact details from the overrides Contact details table.
 2. **Headline** (front matter): one line, role plus 2-3 themes, e.g. "Senior Software Developer | Kubernetes and Storage Platforms | Performance and Troubleshooting". Derive from the strongest recent evidence; offer the user 2-3 options.
-3. **Summary**: 2-3 short sentences, 45 words maximum, each sentence 18 words or fewer. A summary, not an essay. Open with identity and years (count from 2005), then the dominant recent themes, then one line combining leadership (management and team lead experience exists) with one distinguishing trait backed by entries (for example measured performance work or customer-site troubleshooting). No tool lists (Core Skills holds those) and no project descriptions (bullets hold those). No cliches ("results-driven", "passionate", "team player").
+3. **Summary**: 2-3 short sentences, 45 words maximum, each sentence 18 words or fewer. A summary, not an essay. Open with identity and years (count from the start of the first professional job in the database), then the dominant recent themes, then one line combining leadership (if management or team lead experience exists) with one distinguishing trait backed by entries (for example measured performance work or customer-site troubleshooting). No tool lists (Core Skills holds those) and no project descriptions (bullets hold those). No cliches ("results-driven", "passionate", "team player").
    Example shape (37 words): "Senior developer and P.Eng. with over 20 years of experience. Recent focus is on-premises Kubernetes and Ceph storage platforms and their automation. Former development manager with a record of measured performance gains and hard customer-site fixes." Back every phrase with entries.
 4. **Core Skills**: 4-6 grouped lines, about 25-35 skills total, most recent and most used first. Suggested groups: Languages; Cloud-native and infrastructure; Storage; Observability and security; Practices; Leadership. Pick from the skills index weighted by last-used year and number of entries. Add a final "Familiar with" line only if it helps.
-5. **Experience**:
-   - **JSI**, Senior Software Developer, 2016-04 to 2026-11: 7-10 short bullets. Because it is one title over ten years, you may group bullets under 2-3 short theme sub-headings without dates (for example storage platform; AI infrastructure and security; data and collection systems). Cover breadth across chapters, weighted to the last 3 years.
-   - **Mitel**, note "formerly prairieFyre", 2011-03 to 2016-03, with roles Development Manager (2015-03 to 2016-03), Technical Team Leader (2012-05 to 2015-02), Senior Software Developer (2011-03 to 2012-04); 4-6 short bullets across the roles.
-   - **Beyond 20/20**, Software Developer, 2009-07 to 2011-02: 2 bullets.
-   - **Macadamian**, Software Developer, 2006-12 to 2009-06: 2-3 bullets.
-6. **Earlier Experience**: one line each for Versatel Networks (2006) and Momentous (2005). No bullets.
-7. **Education**: B.A.Sc. Software Engineering (Co-operative Program), University of Ottawa. Ask whether to show the year (2005); default to omitting it.
-8. **Credentials**: P.Eng., Professional Engineers Ontario (valid while the licence is held; renewal due 2027-02-28). Security clearances: their current status is an open lead. Ask the user before including. If the status is unconfirmed, list them as "Security clearances (previously held)", which stays true either way (user's choice, 2026-12-02), and keep the status question in the open items. Leave them out only if the user says so.
-9. **Languages**: English, French.
-10. **Projects** (optional, 1-3 lines): only side projects with recorded facts (Retro Fit - Zordak's Revenge, published Android game; Resume Builder). Keep claims to what section 5 of the database states.
+5. **Experience**: one block per employer, newest first, taken from the database's job index.
+   - Most recent role: 7-10 short bullets. A long tenure under one title may group its bullets under 2-3 short theme sub-headings without dates. Cover breadth across the tenure, weighted to the last 3 years.
+   - Other roles within roughly the last 15 years: 2-6 short bullets each, fewer the older the role.
+   - An employer where the user held several titles uses `roles` (each title with its dates) instead of `title`, with 4-6 bullets across the roles. A renamed or acquired employer gets a short `note`, for example "formerly X".
+6. **Earlier Experience**: one line each for roles older than roughly 15 years. No bullets. Co-op terms and internships are covered by the degree line unless they are the user's only experience.
+7. **Education**: the degrees in the database. Ask whether to show graduation years; default to omitting them.
+8. **Credentials**: professional licences and certifications from the database, only those currently held (show a licence only while it is valid). Security clearances: ask the user before including them. If their current status is unconfirmed, list them as "Security clearances (previously held)", which stays true either way, and keep the status question in the open items.
+9. **Languages**: spoken languages from the database.
+10. **Projects** (optional, 1-3 lines): only side projects with recorded facts in the database. Keep claims to what the database states, including whether a project is still live.
 
-Do not use behavioural-only entries (JOB1-019, JOB2-006, JOB3-007) on the resume; they are interview stories.
+Do not use behavioural-only entries on the resume. These are entries about conduct rather than work, such as a conflict, a termination or an abusive customer message, usually with involvement "not applicable" or notes that reserve them for interviews. They are interview stories.
 
 ## Selecting entries for a generic resume
 

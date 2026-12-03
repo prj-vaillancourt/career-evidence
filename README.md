@@ -123,7 +123,7 @@ resume/
   resume.md                                My current generic resume, produced by the pipeline
 ```
 
-`generic-resume` is tuned to my career: its structure section names my employers and dates. Before you run it, replace that section with your own jobs, or ask Claude to adapt it from your database.
+The skills are generic: nothing in them names an employer, a date or a person. Everything personal comes from your own project files. Layout decisions for your resume, such as which roles get bullets and which become one-line Earlier Experience entries, are recorded as Choices in your overrides file, so they survive every rerun.
 
 ## Privacy
 
