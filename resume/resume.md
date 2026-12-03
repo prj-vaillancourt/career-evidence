@@ -7,7 +7,7 @@ locale: en-CA
 page_target: 2
 name: "Pierre Vaillancourt"
 credentials: "P.Eng."
-headline: "Senior Software Developer | Kubernetes and Ceph Storage Platforms | Troubleshooting and Performance"
+headline: "Senior Software Developer | C#, SQL Server and Kubernetes | Troubleshooting and Performance"
 contact:
   linkedin: "https://www.linkedin.com/in/pierrevaillancourt/"
   github: "https://github.com/prj-vaillancourt"
@@ -15,7 +15,7 @@ contact:
 
 ## Summary
 
-Senior software developer and P.Eng. with over 20 years of experience. Recent focus is on-premises Kubernetes and Ceph storage platforms and their automation. Former development manager with a record of measured performance gains and solving hard problems at customer sites.
+Senior software developer and professional engineer with over 20 years of experience building and fixing production software, much of it in C# and SQL Server. Recent focus is on-premises Kubernetes and Ceph storage platforms and their automation. Former development manager with a record of measured performance gains, solving hard problems at customer sites, and leading remote teams.
 
 ## Core Skills
 

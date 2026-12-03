@@ -10,9 +10,9 @@ Produces the user's general-purpose resume: the version sent when there is no sp
 ## Inputs
 
 - `claude/expertise-database.md` in the Resume Builder project: the only source of evidence. Read it in full with the Projects tool every run; it changes often.
-- `claude/resume-overrides.md` in the same project: the user's hand edits and standing choices. Read it every run if it exists. It has three tables: Kept lines (use each line exactly as written, in its section, if its entry IDs still support it; if not, do not use it and flag it in the open items), Avoid (words or phrasings never to use) and Choices (decisions already made, such as headline, clearances, graduation year and what the public copy shows). Overrides govern wording and choices only. They never add a claim the database does not support.
+- `claude/resume-overrides.md` in the same project: the user's hand edits and standing choices. Read it every run if it exists. It has four tables: Contact details (the user's name and contact information; fill the resume header from it), Kept lines (use each line exactly as written, in its section, if its entry IDs still support it; if not, do not use it and flag it in the open items), Avoid (words or phrasings never to use) and Choices (decisions already made, such as headline, clearances, graduation year and what the public copy shows). Overrides govern wording and choices only. They never add a claim the database does not support.
 - `claude/development-plan.md` is NOT evidence. Never use it for claims (gaps and goals are not experience).
-- Personal details (name, email, phone, city, LinkedIn, GitHub) are deliberately not stored in the database. Use placeholders unless the user gives them in the conversation. Never save real contact details to the project: the saved file keeps placeholders, and the user fills them in their own copy (or the formatter receives them in the conversation).
+- Personal details (name, email, phone, city, LinkedIn, GitHub) are deliberately not stored in the database. They live in the Contact details table of `claude/resume-overrides.md`, which stays in the private project. Fill the header from that table. Never output square-bracket placeholders such as `[email]`. If a value is missing from the table, ask the user for it, save it to the table, then use it. Public copies show only the contact fields the Choices table allows.
 
 ## Non-negotiable rules
 
@@ -71,7 +71,7 @@ Write the way a clear human engineer writes, in short everyday words.
 
 Target about 550-750 words of resume text. Shorter is better when nothing of substance is lost.
 
-1. **Header** (front matter): name with P.Eng., contact placeholders.
+1. **Header** (front matter): name with P.Eng., contact details from the overrides Contact details table.
 2. **Headline** (front matter): one line, role plus 2-3 themes, e.g. "Senior Software Developer | Kubernetes and Storage Platforms | Performance and Troubleshooting". Derive from the strongest recent evidence; offer the user 2-3 options.
 3. **Summary**: 2-3 short sentences, 45 words maximum, each sentence 18 words or fewer. A summary, not an essay. Open with identity and years (count from 2005), then the dominant recent themes, then one line combining leadership (management and team lead experience exists) with one distinguishing trait backed by entries (for example measured performance work or customer-site troubleshooting). No tool lists (Core Skills holds those) and no project descriptions (bullets hold those). No cliches ("results-driven", "passionate", "team player").
    Example shape (37 words): "Senior developer and P.Eng. with over 20 years of experience. Recent focus is on-premises Kubernetes and Ceph storage platforms and their automation. Former development manager with a record of measured performance gains and hard customer-site fixes." Back every phrase with entries.
@@ -109,7 +109,7 @@ Merge closely related entries into one bullet only when the merged bullet still 
 5. Count words: the total, the summary, and every bullet one by one. Rewrite or split any bullet over 18 words unless the extra words carry real evidence, and any bullet over 25 words without exception. Then, if over the total budget, trim the oldest and weakest bullets first.
 6. Style pass: search the resume text for dashes used as punctuation, semicolons, colons inside sentences and the AI filler words, and fix every hit. Count the strong resume words and cut any repeats or any beyond 3. Reread each bullet as a skimming recruiter would. If its point is not clear from the first six words, rewrite it.
 7. Write both output files, check the resume file against the schema (front matter keys present, section names exact, dates in YYYY-MM), save both to the project with the Projects tool, then present the resume in the chat.
-8. Public copy (only if the GitHub repo prj-vaillancourt/career-evidence is attached to the session): build `resume/resume.md` from the new resume. Keep the name and contact block from the repo's current file, apply the public-copy rules in the overrides Choices table (no phone, city, email or placeholders, no clearances), show the user what changed, and commit and push only after the user agrees. The project copy is the master. Never edit the GitHub copy by hand.
+8. Public copy (only if the GitHub repo prj-vaillancourt/career-evidence is attached to the session): build `resume/resume.md` from the new resume. Keep the name and contact block from the repo's current file, apply the public-copy rules in the overrides Choices table (no phone, city, email or placeholders; clearances only as the Choices table says), show the user what changed, and commit and push only after the user agrees. The project copy is the master. Never edit the GitHub copy by hand.
 
 ## Edits after a run
 
@@ -124,7 +124,7 @@ Two files in the project, both replaced on each run:
 
 ### Resume file schema (resume-md/1)
 
-The formatting skill relies on this contract. Keep section names, order and field names exactly as shown. Omit an optional section entirely rather than leaving it empty. Placeholders are written in square brackets, for example `[email]`, so the formatter can flag them. Text in parentheses after a line below is an explanation for you, not output.
+The formatting skill relies on this contract. Keep section names, order and field names exactly as shown. Omit an optional section entirely rather than leaving it empty. The square-bracket values in the template below show where data goes. A saved resume must contain none of them: fill each from the overrides Contact details table, and if the formatter ever finds one, it should flag it. Text in parentheses after a line below is an explanation for you, not output.
 
 ```markdown
 ---
@@ -214,7 +214,7 @@ Schema rules:
 `claude/resume-generic-trace.md` holds:
 
 1. **Evidence trace**: a table mapping the headline, every summary claim and every bullet to entry IDs, with any qualifier used (about, over, measured). Mark lines taken from the overrides file as "kept line (user)".
-2. **Open items**: placeholders to fill, questions for the user, and strong material left out for lack of evidence (candidates for the grill interview or more database work).
+2. **Open items**: any contact details still missing from the overrides, questions for the user, and strong material left out for lack of evidence (candidates for the grill interview or more database work).
 3. **Selection notes**: two or three lines on what was emphasized and what was left out, and why.
 
 In the chat, show the resume content, the selection notes and the open items. Offer next steps: revise wording, or run the formatting skill.
