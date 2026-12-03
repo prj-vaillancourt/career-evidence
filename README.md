@@ -80,7 +80,7 @@ Ask Claude to run `resume-format`. It renders the Markdown into a two-page PDF a
 
 ### 7. Change things
 
-Ask Claude in chat, for example "change the second JSI bullet to ...". It updates the resume and records the change in the overrides file, so the next run keeps it. If the change is a fact (a number, a date, a role), it goes in the expertise database instead, so every future resume gets it right.
+Ask Claude in chat, for example "change the second bullet of my latest job to ...". It updates the resume and records the change in the overrides file, so the next run keeps it. If the change is a fact (a number, a date, a role), it goes in the expertise database instead, so every future resume gets it right.
 
 ## Where your files live
 

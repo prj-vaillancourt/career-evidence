@@ -189,7 +189,7 @@ One paragraph, 2-3 short sentences, 45 words maximum.
 - title: Senior Software Developer
 - dates: 2016-04 to 2026-11
 - location: [City, ON]               (optional)
-- note: formerly prairieFyre          (optional, short)
+- note: formerly Example Corp          (optional, short)
 
 #### Theme sub-heading               (optional; only to group bullets)
 
@@ -199,7 +199,7 @@ One paragraph, 2-3 short sentences, 45 words maximum.
 ### Employer with several roles
 
 - dates: 2011-03 to 2016-03
-- note: formerly prairieFyre
+- note: formerly Example Corp
 - roles:
   - Development Manager | 2015-03 to 2016-03
   - Technical Team Leader | 2012-05 to 2015-02

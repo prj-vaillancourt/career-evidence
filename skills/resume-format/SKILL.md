@@ -61,7 +61,7 @@ Keep this design. Change it only when the user asks, and then change the script,
 - Header: name with credentials in 24 pt bold navy (#1F3A68); headline in 12 pt with " | " separators; contact line in 9 pt grey with " · " separators, in the front matter's order. LinkedIn and GitHub are clickable and shown without "https://www." or a trailing slash.
 - Section headings: 11.5 pt bold navy capitals with a thin navy rule underneath. Order: Summary, Core Skills, Experience, Earlier Experience, Education and Credentials (Education, Credentials and Languages merged), Projects.
 - Body 10 pt. Core Skills lines indented, with the group label in bold.
-- Each job: bold "Employer — Title" on the left (a note such as "formerly prairieFyre" in parentheses after the employer), grey dates on the right as "Apr 2016 – Nov 2026". A multi-role job shows its roles in one grey italic line. Theme sub-headings are grey italic. Bullets are small round bullets with a hanging indent.
+- Each job: bold "Employer — Title" on the left (a note such as "formerly Example Corp" in parentheses after the employer), grey dates on the right as "Apr 2016 – Nov 2026". A multi-role job shows its roles in one grey italic line. Theme sub-headings are grey italic. Bullets are small round bullets with a hanging indent.
 - Earlier Experience: "**Title**, Employer (Jan – Nov 2006): description".
 - Credentials: "P.Eng., Professional Engineers Ontario"; a field whose value is a list gets a colon ("Security clearances (previously held): ...").
 - Projects: "**Name:** description", with " - " in a name shown as an en dash.
