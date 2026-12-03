@@ -2,7 +2,7 @@
 schema: resume-md/1
 variant: generic
 generated: 2026-12-02
-database_updated: 2026-12-02
+database_updated: 2026-12-03
 locale: en-CA
 page_target: 2
 name: "Pierre Vaillancourt"
@@ -19,12 +19,12 @@ Senior software developer and professional engineer with over 20 years of experi
 
 ## Core Skills
 
-- Languages: C#, Ruby, C++, SQL Server, Bash, PowerShell, Java
-- Infrastructure (on-premises): Kubernetes, Helm, Crossplane, OpenTofu, Ansible, GitHub Actions, Jenkins, Linux, VMware vCenter
+- Languages: C#, SQL Server, Ruby, C++, Bash, PowerShell, Java
+- Practices: Performance analysis, WinDbg, test-driven development, ADRs, technical writing, GitHub Copilot
+- Infrastructure: Kubernetes, Helm, Crossplane, OpenTofu, Ansible, GitHub Actions, Jenkins, Linux, VMware vCenter
 - Storage: Ceph, S3-compatible object storage, CSI drivers, MinIO
 - Observability and security: Fluent Bit, Prometheus, Grafana, Keycloak, OIDC, Trivy
-- Practices: performance analysis, WinDbg, test-driven development, ADRs, GitHub Copilot, technical writing
-- Leadership: people management, hiring, remote teams, technical training
+- Leadership: People management, hiring, remote teams, technical training
 - Familiar with: Flux, HashiCorp Vault, ModelMesh
 
 ## Experience
@@ -107,5 +107,5 @@ Senior software developer and professional engineer with over 20 years of experi
 
 ## Projects
 
-- Retro Fit - Zordak's Revenge | Published Android game on Google Play, driven by Fitbit and Google Fit steps.
+- Retro Fit - Zordak's Revenge | Android game, formerly published on Google Play, driven by Fitbit and Google Fit steps.
 - Resume Builder | Claude skills that tailor resumes to job postings (in development).

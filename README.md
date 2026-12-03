@@ -22,7 +22,7 @@ This project separates the two jobs:
 | 3. Score relevance to a job posting | `relevance` | planned |
 | 4. Write the resume | `generic-resume` (untargeted) | done |
 | 4b. Write a targeted resume | `resume-draft` | planned |
-| 5. Format the final document | formatting skill | planned |
+| 5. Format the final document | `resume-format` (PDF) | done |
 | 6. Write a cover letter | cover letter skill | planned |
 | 7. Prepare STAR stories for interviews and government postings | STAR skill | planned |
 
@@ -42,6 +42,8 @@ This project separates the two jobs:
 skills/
   expertise-interview/SKILL.md   Career discovery interview that builds the database
   generic-resume/SKILL.md        Builds the general-purpose resume from the database
+  resume-format/SKILL.md         Renders resume Markdown into a two-page PDF
+  resume-format/scripts/render_resume.py   The layout itself (ReportLab, Carlito font)
 examples/
   sample-expertise-database.md   A short fictional database showing the format
   sample-resume-overrides.md     A short fictional overrides file showing the format
@@ -55,8 +57,9 @@ The `generic-resume` skill is my personal instance. It names my employers and da
 
 - **Claude (claude.ai or the desktop app)**: add each `SKILL.md` as a skill in your settings, then ask Claude to run it.
 - **Claude Code**: copy each skill folder into `~/.claude/skills/`.
+- `resume-format` includes a script, so add its whole folder, not only `SKILL.md`. It needs Python with `reportlab` and `pyyaml`, and the Carlito font.
 
-Start with `expertise-interview` and your old resume. It takes several sessions to cover a long career. Then run `generic-resume` against the database it produces.
+Start with `expertise-interview` and your old resume. It takes several sessions to cover a long career. Then run `generic-resume` against the database it produces, and `resume-format` to turn the result into a PDF. The formatter never changes wording, and it refuses to render a resume that still has a placeholder such as `[email]`.
 
 To change a resume line, ask Claude in chat. It updates the resume and records the change in the overrides file, so the next run keeps it. If the change is a fact (a number, a date, a role), it goes in the expertise database instead.
 
