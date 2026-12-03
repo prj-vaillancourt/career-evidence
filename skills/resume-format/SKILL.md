@@ -27,12 +27,11 @@ Renders a resume Markdown file into the user's approved PDF layout (approved 202
 
 ## Settings and private backup
 
-Personal settings live in the project doc `claude/career-evidence-settings.md` (a sample is in the career-evidence repository under `examples/`). Read it at the start if it exists. Two settings matter here:
+Personal settings live in the project doc `claude/career-evidence-settings.md` (a sample is in the career-evidence repository under `examples/`). Read it at the start if it exists. The setting that matters here:
 
 - **Private backup repository** (`owner/name`): a private GitHub repository that keeps a versioned copy of the project's personal files.
-- **Public repository** (`owner/name`, optional): where a public copy of the resume and the skills are published.
 
-If the file is missing or a setting is blank, skip that feature without comment. Never guess a repository name.
+If the file is missing or the setting is blank, skip the backup without comment. Never guess a repository name.
 
 After you save project files, and when a private backup repository is set, offer in one line to push a snapshot. If the user agrees:
 
@@ -52,7 +51,7 @@ After you save project files, and when a private backup repository is set, offer
 | `claude/linkedin-profile.md` | `profile/linkedin-profile.md` |
 | `claude/career-evidence-settings.md` | `settings.md` |
 
-Never push these files, or anything with contact details, to the public repository.
+Never push these files, or anything personal, to a public repository. Personal files, including every resume version, belong only in the private backup.
 
 ## The layout (what the script does)
 
@@ -73,4 +72,4 @@ Keep this design. Change it only when the user asks, and then change the script,
 
 - Never add, drop or reword content to make it fit or look better. Content changes go through the user, the overrides file and the generic-resume skill.
 - Never leave a placeholder in a resume, and never print a bracketed field.
-- The public GitHub copy of the resume is not rendered with this skill unless the user asks; if they do, its contact block shows only what the overrides allow for public copies.
+- Resumes and PDFs are personal. Save them to the project and, if set, the private backup. Never to a public repository.

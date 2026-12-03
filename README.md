@@ -56,7 +56,6 @@ Copy `examples/sample-career-evidence-settings.md` into the project as `claude/c
 | Setting | What it does |
 |---|---|
 | Private backup repository | After each save, the skills offer to push a snapshot of your personal files here. Create it on GitHub first and make it **private**. The skills check that it is private before every push and refuse otherwise. |
-| Public repository | Optional. Where a public copy of your resume goes, with no phone, email or city. Leave it blank to keep everything private. |
 
 Skip this step and the skills simply keep everything in the project.
 
@@ -91,7 +90,7 @@ Ask Claude in chat, for example "change the second JSI bullet to ...". It update
 | `claude/resume-generic.md` | `generic-resume` | Resume content, no design |
 | `claude/resume-generic-trace.md` | `generic-resume` | Evidence behind each resume line |
 | `claude/resume-overrides.md` | you, through chat | Contact details, lines you rewrote, banned words, standing choices |
-| `claude/career-evidence-settings.md` | you | Backup and public repository names |
+| `claude/career-evidence-settings.md` | you | Private backup repository name |
 | `<First>_<Last>_Resume.pdf` | `resume-format` | The formatted resume, sent to you in chat |
 
 The database stores no personal identifiers. Your name and contact details live only in the overrides file.
@@ -105,7 +104,7 @@ The database stores no personal identifiers. Your name and contact details live 
 - **Content separate from design.** The resume skill outputs structured Markdown. The formatting skill owns the look and never touches the words.
 - **Plain, punchy writing.** Bullets aim for 15 to 18 words, one point each, in plain English.
 - **Your edits survive.** Hand edits and decisions live in an overrides file that every run reads. Wording you rewrote stays word for word, banned words stay out, and settled questions are not asked again.
-- **Private by default, versioned when you want it.** Personal files stay in your Claude project. A private backup repository, if you set one, gives them a history you can diff and roll back.
+- **Private by default, versioned when you want it.** Personal files stay in your Claude project. A private backup repository, if you set one, gives them a history you can diff and roll back. Nothing personal goes to a public repository.
 
 ## Repository layout
 
@@ -118,20 +117,18 @@ skills/
 examples/
   sample-expertise-database.md             A short fictional database showing the format
   sample-resume-overrides.md               A short fictional overrides file showing the format
-  sample-career-evidence-settings.md       Settings template: backup and public repositories
-resume/
-  resume.md                                My current generic resume, produced by the pipeline
+  sample-career-evidence-settings.md       Settings template: private backup repository
 ```
 
 The skills are generic: nothing in them names an employer, a date or a person. Everything personal comes from your own project files. Layout decisions for your resume, such as which roles get bullets and which become one-line Earlier Experience entries, are recorded as Choices in your overrides file, so they survive every rerun.
 
 ## Privacy
 
-My real expertise database is not in this repository. It lives in my Claude project and in a private backup repository. The samples in `examples/` show the same formats with made-up data.
+This repository holds only the skills, the instructions and fictional examples. My own database, resumes and settings live in my Claude project and a private backup repository, and yours should too: the skills never push personal files to a public repository. The samples in `examples/` show the same formats with made-up data.
 
 ## License
 
-The skills and the samples are under the MIT License (see `LICENSE`). The resume in `resume/` is personal and not covered.
+The skills and the samples are under the MIT License (see `LICENSE`).
 
 ## About
 

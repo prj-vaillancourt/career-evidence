@@ -10,9 +10,9 @@ Produces the user's general-purpose resume: the version sent when there is no sp
 ## Inputs
 
 - `claude/expertise-database.md` in the user's Claude project: the only source of evidence. Read it in full with the Projects tool every run; it changes often.
-- `claude/resume-overrides.md` in the same project: the user's hand edits and standing choices. Read it every run if it exists. It has four tables: Contact details (the user's name and contact information; fill the resume header from it), Kept lines (use each line exactly as written, in its section, if its entry IDs still support it; if not, do not use it and flag it in the open items), Avoid (words or phrasings never to use) and Choices (decisions already made, such as headline, clearances, graduation year and what the public copy shows). Overrides govern wording and choices only. They never add a claim the database does not support.
+- `claude/resume-overrides.md` in the same project: the user's hand edits and standing choices. Read it every run if it exists. It has four tables: Contact details (the user's name and contact information; fill the resume header from it), Kept lines (use each line exactly as written, in its section, if its entry IDs still support it; if not, do not use it and flag it in the open items), Avoid (words or phrasings never to use) and Choices (decisions already made, such as headline, clearances, graduation year and experience layout). Overrides govern wording and choices only. They never add a claim the database does not support.
 - `claude/development-plan.md` is NOT evidence. Never use it for claims (gaps and goals are not experience).
-- Personal details (name, email, phone, city, LinkedIn, GitHub) are deliberately not stored in the database. They live in the Contact details table of `claude/resume-overrides.md`, which stays in the private project. Fill the header from that table. Never output square-bracket placeholders such as `[email]`. If a value is missing from the table, ask the user for it, save it to the table, then use it. Public copies show only the contact fields the Choices table allows.
+- Personal details (name, email, phone, city, LinkedIn, GitHub) are deliberately not stored in the database. They live in the Contact details table of `claude/resume-overrides.md`, which stays in the private project. Fill the header from that table. Never output square-bracket placeholders such as `[email]`. If a value is missing from the table, ask the user for it, save it to the table, then use it.
 
 ## Non-negotiable rules
 
@@ -25,8 +25,8 @@ Obey section 1 of the database ("Rules for the resume agent") in full. The ones 
 - Skills marked (familiarity) go only in a "Familiar with" line, never in bullets or core skills.
 - Rejected, cancelled, shelved or replaced work is never shown as adopted. It may appear only framed honestly (an evaluation, a proposal, a recommendation backed by research).
 - Numbers: use only those in `scale_and_outcome` and keep their marker. (estimate) or "recalled" figures get "about" or "over"; (measured) can be stated plainly. Never invent metrics, percentages or user counts. A bullet without a number is fine; a fake number is not.
-- No public cloud claims (AWS, GCP, Azure). S3 and STS were compatible APIs on self-hosted infrastructure; write "S3-compatible" and "on-premises".
-- Confidentiality: no customer names, sites, internal code names or classified detail. Employers and public products (Hullo, Zip.ca) may be named.
+- No cloud provider claims (AWS, GCP, Azure) unless the database records that provider. Compatible APIs on self-hosted software are written as such (for example "S3-compatible"), with "on-premises" where it applies.
+- Confidentiality: no customer names, sites, internal code names or classified detail. Employers and products released to the public may be named.
 - Status matters: describe prototypes, lab work, evaluations and internal demos as what they were (from each entry's `usage` and `status`). Never say they shipped or reached production.
 
 ## Content decisions (researched December 2026)
@@ -108,17 +108,15 @@ Merge closely related entries into one bullet only when the merged bullet still 
 5. Count words: the total, the summary, and every bullet one by one. Rewrite or split any bullet over 18 words unless the extra words carry real evidence, and any bullet over 25 words without exception. Then, if over the total budget, trim the oldest and weakest bullets first.
 6. Style pass: search the resume text for dashes used as punctuation, semicolons, colons inside sentences and the AI filler words, and fix every hit. Count the strong resume words and cut any repeats or any beyond 3. Reread each bullet as a skimming recruiter would. If its point is not clear from the first six words, rewrite it.
 7. Write both output files, check the resume file against the schema (front matter keys present, section names exact, dates in YYYY-MM), save both to the project with the Projects tool, then present the resume in the chat.
-8. Public copy (only if the settings name a public repository and it is attached to the session): build `resume/resume.md` from the new resume. Keep the name and contact block from the repo's current file, apply the public-copy rules in the overrides Choices table (no phone, city, email or placeholders; clearances only as the Choices table says), show the user what changed, and commit and push only after the user agrees. The project copy is the master. Never edit the GitHub copy by hand.
-9. Private backup: offer a snapshot as described in "Settings and private backup" below.
+8. Private backup: offer a snapshot as described in "Settings and private backup" below.
 
 ## Settings and private backup
 
-Personal settings live in the project doc `claude/career-evidence-settings.md` (a sample is in the career-evidence repository under `examples/`). Read it at the start if it exists. Two settings matter here:
+Personal settings live in the project doc `claude/career-evidence-settings.md` (a sample is in the career-evidence repository under `examples/`). Read it at the start if it exists. The setting that matters here:
 
 - **Private backup repository** (`owner/name`): a private GitHub repository that keeps a versioned copy of the project's personal files.
-- **Public repository** (`owner/name`, optional): where a public copy of the resume and the skills are published.
 
-If the file is missing or a setting is blank, skip that feature without comment. Never guess a repository name.
+If the file is missing or the setting is blank, skip the backup without comment. Never guess a repository name.
 
 After you save project files, and when a private backup repository is set, offer in one line to push a snapshot. If the user agrees:
 
@@ -138,7 +136,7 @@ After you save project files, and when a private backup repository is set, offer
 | `claude/linkedin-profile.md` | `profile/linkedin-profile.md` |
 | `claude/career-evidence-settings.md` | `settings.md` |
 
-Never push these files, or anything with contact details, to the public repository.
+Never push these files, or anything personal, to a public repository. Personal files, including every resume version, belong only in the private backup.
 
 ## Edits after a run
 

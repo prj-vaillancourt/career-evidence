@@ -4,7 +4,7 @@ A made-up example of the overrides file the generic-resume skill reads on every 
 
 ## Contact details
 
-Your name and contact information, kept here instead of in the database. Every resume header is filled from this table, so no placeholders end up in a resume. Public copies show only what the Choices table allows.
+Your name and contact information, kept here instead of in the database. Every resume header is filled from this table, so no placeholders end up in a resume.
 
 | Field | Value | Added |
 |---|---|---|
@@ -35,4 +35,4 @@ Used exactly as written, as long as the database still backs them.
 |---|---|---|
 | Headline | Senior Software Developer, Kubernetes and Platform Automation | 2026-12-01 |
 | Graduation year | Hidden | 2026-12-01 |
-| Public copy | No phone or city | 2026-12-01 |
+| Locale | en-CA | 2026-12-01 |

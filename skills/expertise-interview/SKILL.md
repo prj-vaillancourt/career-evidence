@@ -148,12 +148,11 @@ After each job or phase, show entries for correction, then save or update one Ma
 
 ## Settings and private backup
 
-Personal settings live in the project doc `claude/career-evidence-settings.md` (a sample is in the career-evidence repository under `examples/`). Read it at the start if it exists. Two settings matter here:
+Personal settings live in the project doc `claude/career-evidence-settings.md` (a sample is in the career-evidence repository under `examples/`). Read it at the start if it exists. The setting that matters here:
 
 - **Private backup repository** (`owner/name`): a private GitHub repository that keeps a versioned copy of the project's personal files.
-- **Public repository** (`owner/name`, optional): where a public copy of the resume and the skills are published.
 
-If the file is missing or a setting is blank, skip that feature without comment. Never guess a repository name.
+If the file is missing or the setting is blank, skip the backup without comment. Never guess a repository name.
 
 After you save project files, and when a private backup repository is set, offer in one line to push a snapshot. If the user agrees:
 
@@ -173,7 +172,7 @@ After you save project files, and when a private backup repository is set, offer
 | `claude/linkedin-profile.md` | `profile/linkedin-profile.md` |
 | `claude/career-evidence-settings.md` | `settings.md` |
 
-Never push these files, or anything with contact details, to the public repository.
+Never push these files, or anything personal, to a public repository. Personal files, including every resume version, belong only in the private backup.
 
 ## Database integrity
 - An existing expertise-database.md is the source of truth. Before updating, read all of the latest version, including the one saved earlier in this session.

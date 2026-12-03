@@ -5,4 +5,3 @@ Personal settings for the career-evidence skills. Save this file in your Claude 
 | Setting | Value | Notes |
 |---|---|---|
 | Private backup repository | alex-example/career-evidence-private | Must be a private GitHub repository. The skills check this before every push. |
-| Public repository | alex-example/career-evidence | Optional. Where a public copy of your resume is published. Leave blank to keep everything private. |
