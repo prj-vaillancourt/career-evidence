@@ -34,6 +34,7 @@ This project separates the two jobs:
 - **Honest history.** Rejected, cancelled or shelved work is recorded as such and never presented as delivered.
 - **Content separate from design.** The resume skill outputs structured Markdown (schema `resume-md/1`). Formatting is a separate step.
 - **Plain, punchy writing.** Bullets aim for 15 to 18 words, one point each, in plain English.
+- **Your edits survive.** Hand edits and decisions live in an overrides file that every run reads. Wording you rewrote stays word for word, banned words stay out, and settled questions are not asked again.
 
 ## Repository layout
 
@@ -43,6 +44,7 @@ skills/
   generic-resume/SKILL.md        Builds the general-purpose resume from the database
 examples/
   sample-expertise-database.md   A short fictional database showing the format
+  sample-resume-overrides.md     A short fictional overrides file showing the format
 resume/
   resume.md                      My current generic resume, produced by the pipeline
 ```
@@ -55,6 +57,8 @@ The `generic-resume` skill is my personal instance. It names my employers and da
 - **Claude Code**: copy each skill folder into `~/.claude/skills/`.
 
 Start with `expertise-interview` and your old resume. It takes several sessions to cover a long career. Then run `generic-resume` against the database it produces.
+
+To change a resume line, ask Claude in chat. It updates the resume and records the change in the overrides file, so the next run keeps it. If the change is a fact (a number, a date, a role), it goes in the expertise database instead.
 
 ## Privacy
 

@@ -10,6 +10,7 @@ Produces the user's general-purpose resume: the version sent when there is no sp
 ## Inputs
 
 - `claude/expertise-database.md` in the Resume Builder project: the only source of evidence. Read it in full with the Projects tool every run; it changes often.
+- `claude/resume-overrides.md` in the same project: the user's hand edits and standing choices. Read it every run if it exists. It has three tables: Kept lines (use each line exactly as written, in its section, if its entry IDs still support it; if not, do not use it and flag it in the open items), Avoid (words or phrasings never to use) and Choices (decisions already made, such as headline, clearances, graduation year and what the public copy shows). Overrides govern wording and choices only. They never add a claim the database does not support.
 - `claude/development-plan.md` is NOT evidence. Never use it for claims (gaps and goals are not experience).
 - Personal details (name, email, phone, city, LinkedIn, GitHub) are deliberately not stored in the database. Use placeholders unless the user gives them in the conversation. Never save real contact details to the project: the saved file keeps placeholders, and the user fills them in their own copy (or the formatter receives them in the conversation).
 
@@ -102,12 +103,17 @@ Merge closely related entries into one bullet only when the merged bullet still 
 ## Process
 
 1. Read the database. Note its "Last updated" date.
-2. Ask in one short message only for what is missing and blocking: headline choice, clearance status, whether to show the graduation year. If the user is not around, pick the best headline, omit clearances and the year, and list them as open items.
-3. Shortlist entries per job with the scoring above. Draft summary, skills and bullets within the budget.
+2. Ask in one short message only for what is missing and blocking, and only for choices that `claude/resume-overrides.md` does not already record: headline choice, clearance status, whether to show the graduation year. If the user is not around, pick the best headline, omit clearances and the year, and list them as open items.
+3. Shortlist entries per job with the scoring above. Place every Kept line from the overrides first, then draft the remaining summary, skills and bullets around them within the budget. Kept lines count toward the budget and are exempt from rewording in steps 5 and 6, but still get the step 4 evidence check.
 4. Verify every bullet against its entries, one by one: verbs match the ratings, numbers carry the right qualifier, nothing comes from another entry or from the development plan, no familiarity skill appears, nothing confidential. Fix or drop anything that fails.
 5. Count words: the total, the summary, and every bullet one by one. Rewrite or split any bullet over 18 words unless the extra words carry real evidence, and any bullet over 25 words without exception. Then, if over the total budget, trim the oldest and weakest bullets first.
 6. Style pass: search the resume text for dashes used as punctuation, semicolons, colons inside sentences and the AI filler words, and fix every hit. Count the strong resume words and cut any repeats or any beyond 3. Reread each bullet as a skimming recruiter would. If its point is not clear from the first six words, rewrite it.
 7. Write both output files, check the resume file against the schema (front matter keys present, section names exact, dates in YYYY-MM), save both to the project with the Projects tool, then present the resume in the chat.
+8. Public copy (only if the GitHub repo prj-vaillancourt/career-evidence is attached to the session): build `resume/resume.md` from the new resume. Keep the name and contact block from the repo's current file, apply the public-copy rules in the overrides Choices table (no phone, city, email or placeholders, no clearances), show the user what changed, and commit and push only after the user agrees. The project copy is the master. Never edit the GitHub copy by hand.
+
+## Edits after a run
+
+When the user asks in chat to change a line, make the change in the project resume, then record it in `claude/resume-overrides.md`: wording goes under Kept lines (with its section and entry IDs), a banned word goes under Avoid, a decision goes under Choices. If the edit changes a fact (a number, a date, a role, what the user did), do not record it as an override. Tell the user it belongs in the expertise database and offer to update the entry there. Note each hand edit in the trace file.
 
 ## Output
 
@@ -207,7 +213,7 @@ Schema rules:
 
 `claude/resume-generic-trace.md` holds:
 
-1. **Evidence trace**: a table mapping the headline, every summary claim and every bullet to entry IDs, with any qualifier used (about, over, measured).
+1. **Evidence trace**: a table mapping the headline, every summary claim and every bullet to entry IDs, with any qualifier used (about, over, measured). Mark lines taken from the overrides file as "kept line (user)".
 2. **Open items**: placeholders to fill, questions for the user, and strong material left out for lack of evidence (candidates for the grill interview or more database work).
 3. **Selection notes**: two or three lines on what was emphasized and what was left out, and why.
 
