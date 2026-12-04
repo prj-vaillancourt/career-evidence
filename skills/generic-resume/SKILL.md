@@ -5,7 +5,7 @@ description: "Build the user's generic (untargeted) master resume from the exper
 
 # Generic resume
 
-Produces the user's general-purpose resume: the version sent when there is no specific posting, and the baseline that tailored resumes are cut from. Output is content only, in the resume-md/1 schema, with no visual design. The resume-format skill turns it into the finished document, so the file must carry everything that skill needs and nothing it has to guess.
+Produces the user's general-purpose resume in two lengths: a short version that fills exactly two pages, and a long version of up to four pages (the rules doc, sections 3 and 6, and the overrides' "Generic resume lengths" Choice). It is the version sent when there is no specific posting, and the baseline that tailored resumes are cut from. Build both unless the user asks for one. Output is content only, in the resume-md/1 schema, with no visual design. The resume-format skill turns it into the finished document, so the file must carry everything that skill needs and nothing it has to guess.
 
 ## Shared rules: read first
 
@@ -39,13 +39,14 @@ Headline: derive from the strongest recent evidence and offer 2-3 options, unles
 1. Read the rules doc, the database (note its "Last updated" date), the overrides and the settings.
 2. Ask in one short message only for what is missing and blocking, and only for choices the overrides do not record: headline, clearance status, graduation year. If the user is not around, pick the best headline, omit clearances and the year, and list them as open items.
 3. Shortlist entries per job with the scoring above. Place every Kept line first, then draft the remaining summary, skills and bullets around them within the budget. Kept lines count toward the budget and are not reworded, but still get the evidence check.
-4. Run the rules doc's checks before saving (section 7). When over budget, trim the oldest and weakest bullets first.
-5. Write both output files, check the resume against the schema, save both to the project with the Projects tool, then present the resume in the chat with the selection notes and open items.
-6. Offer the private backup, as the rules doc describes (section 12). Offer next steps: revise wording, or run the resume-format skill.
+4. Run the rules doc's checks before saving (section 7). Short version: render it and add evidence-backed bullets until page 2 is at least about 85% full, or trim the oldest and weakest bullets until it is exactly two pages. Long version: four pages at most, with about half a page or more kept free for projects and volunteer work. Never pad, and never widen spacing or enlarge type to fill a page.
+5. Include every section the overrides' Choices require in every resume (for example Volunteer Experience).
+6. Write the output files, check each resume against the schema, save them to the project with the Projects tool, then present them in the chat with the selection notes and open items. If a PDF of an earlier version exists, say that it is now out of date and offer to re-render it.
+7. Offer the private backup, as the rules doc describes (section 12). Offer next steps: revise wording, or run the resume-format skill.
 
 ## Output
 
-Two project docs, replaced on each run:
+Four project docs, replaced on each run:
 
-- `claude/resume-generic.md`: the resume only, in resume-md/1 with `variant: generic` and no `target_id`. Nothing else goes in this file, so a formatter can render all of it.
-- `claude/resume-generic-trace.md`: the trace sections from the rules doc (section 10).
+- `claude/resume-generic.md` (short, `length: short`, `page_target: 2`) and `claude/resume-generic-long.md` (long, `length: long`, `page_target: 4`): the resume only, in resume-md/1 with `variant: generic` and no `target_id`. Nothing else goes in these files, so a formatter can render all of them.
+- `claude/resume-generic-trace.md` and `claude/resume-generic-long-trace.md`: the trace sections from the rules doc (section 10).
