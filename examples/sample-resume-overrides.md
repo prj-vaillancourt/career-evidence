@@ -36,3 +36,5 @@ Used exactly as written, as long as the database still backs them.
 | Headline | Senior Software Developer, Kubernetes and Platform Automation | 2026-12-01 |
 | Graduation year | Hidden | 2026-12-01 |
 | Locale | en-CA | 2026-12-01 |
+| PDF file names | `Alex_Example_Resume.pdf` for the generic resume. Tailored: `Alex_Example_Resume_<Company>_<Posting ID>.pdf` and `Alex_Example_Cover_Letter_<Company>_<Posting ID>.pdf` | 2026-12-01 |
+| Model cover letter | `claude/cover-letter-acme-r12345.md` (approved). Match its shape, tone and sentence length. | 2026-12-01 |

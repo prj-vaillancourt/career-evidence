@@ -9,7 +9,8 @@ Renders a resume Markdown file into the user's approved PDF layout (approved 202
 
 ## Inputs
 
-- The resume Markdown in the user's Claude project, read with the Projects tool. Default: `claude/resume-generic.md`. If the user names a targeted resume (another `claude/resume-*.md` file in the resume-md/1 schema), use that one.
+- The resume Markdown in the user's Claude project, read with the Projects tool. Default: `claude/resume-generic.md`. If the user names a tailored or biased resume (`claude/resume-<target-id>.md`, or the company or role it was written for, looked up in `claude/applications-index.md`), use that one.
+- `claude/resume-rules.md`, for the private backup layout (section 12) and the applications index (section 9).
 - `claude/resume-overrides.md`, only for its Contact details table (see step 2).
 
 ## Process
@@ -18,12 +19,14 @@ Renders a resume Markdown file into the user's approved PDF layout (approved 202
 2. Placeholders: the user never wants template fields in a resume. If the file has any square-bracket value such as `[email]` or `[LinkedIn URL]`, fill it from the Contact details table in `claude/resume-overrides.md`. If a value is not in the table, ask the user, save the answer to that table, then fill it. Write the filled file back to the project so the source stays placeholder-free.
 3. Render:
    ```
-   python3 <skill folder>/scripts/render_resume.py resume.md "/mnt/user-data/outputs/<First>_<Last>_Resume.pdf"
+   python3 <skill folder>/scripts/render_resume.py resume.md "/mnt/user-data/outputs/<file name>.pdf"
    ```
+   File name (the "PDF file names" Choice in the overrides wins if it differs): name first, then document type, then the target. Generic resume: `<First>_<Last>_Resume.pdf`. Tailored or biased resume (front matter has a `target_id`): `<First>_<Last>_Resume_<Company>_<Posting ID>.pdf`, for example `Alex_Example_Resume_Acme_R12345.pdf`, taking the company and posting ID from the applications index row, with words joined by underscores. Use the role title when the posting has no ID, and the company alone for a biased resume. A cover letter for the same target follows the same pattern with `Cover_Letter` in place of `Resume`. The name tells the recruiter which competition the file belongs to and keeps files from different applications apart.
    The script stops with a list if any placeholder is left. Add `--include-familiar` only if the user asks to show the "Familiar with" skills line (left out by default, as in the approved layout). It needs Python with `reportlab` and `pyyaml`, and the Carlito font (metric-compatible with Calibri; package `fonts-crosextra-carlito`). If one is missing and cannot be installed, say which one.
 4. Check: run `pdfinfo` for the page count (the target is 2 pages; the front matter says `page_target`), and look at each page as an image (`pdftoppm -r 80 -png`, then Read the images). Check that no heading sits alone at a page bottom and nothing overflows. If it runs over 2 pages, do not shrink the type or margins; tell the user which section pushes it over and suggest trimming the Markdown instead.
-5. Send the PDF with SendUserFile. In one line, say which Markdown file it came from and anything that differs from the last version.
-6. Private backup: offer to add the PDF to the private backup repository, as described in "Settings and private backup" below.
+5. Send the PDF with SendUserFile, under the file name from step 3. In one line, say which Markdown file it came from and anything that differs from the last version.
+6. If the front matter has a `target_id`, set that row's Status to "formatted" and its Updated date in `claude/applications-index.md`, and save it to the project.
+7. Private backup, as described in "Settings and private backup" below. For a resume with a `target_id`, push automatically: the PDF goes to `applications/<target-id>/` and the index to `applications/README.md`. For the generic resume, offer in one line.
 
 ## Settings and private backup
 
@@ -37,19 +40,8 @@ After you save project files, and when a private backup repository is set, offer
 
 1. Attach the repository to the session with push access if it is not already attached, then clone it.
 2. Check that it is private (for example `gh api repos/OWNER/NAME -q .private` must print `true`). If it is public or the check fails, stop and tell the user: these files hold personal details.
-3. Copy each changed project doc into the layout below, replacing the old copy. Leave other files alone.
-4. Commit with a message that says what changed, push, and report the commit in one line.
-
-| Project doc | Path in the backup repository |
-|---|---|
-| `claude/expertise-database.md` | `database/expertise-database.md` |
-| `claude/expertise-database-pending.md` | `database/expertise-database-pending.md` |
-| `claude/development-plan.md` | `database/development-plan.md` |
-| `claude/resume-generic.md` and other `claude/resume-*.md` | `resume/` (same file name) |
-| `claude/resume-overrides.md` | `resume/resume-overrides.md` |
-| formatted PDFs | `resume/` (same file name) |
-| `claude/linkedin-profile.md` | `profile/linkedin-profile.md` |
-| `claude/career-evidence-settings.md` | `settings.md` |
+3. Copy each changed file to its path in the layout table in `claude/resume-rules.md` (section 12), replacing the old copy. Leave other files alone.
+4. Commit with a message that says what changed (for a tailored or biased resume, start with its target ID), push, and report the commit in one line.
 
 Never push these files, or anything personal, to a public repository. Personal files, including every resume version, belong only in the private backup.
 

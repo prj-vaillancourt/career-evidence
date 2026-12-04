@@ -19,12 +19,13 @@ This project separates the two jobs:
 |---|---|---|
 | 1. Build the expertise database | `expertise-interview` | done |
 | 2. Assess knowledge depth | `grill-interview` | planned |
-| 3. Score relevance to a job posting | `relevance` | planned |
-| 4. Write the resume | `generic-resume` (untargeted) | done |
-| 4b. Write a targeted resume | `resume-draft` | planned |
-| 5. Format the final document | `resume-format` (PDF) | done |
-| 6. Write a cover letter | cover letter skill | planned |
+| 3. Write the general resume | `generic-resume` | done |
+| 4. Write a resume for one posting or company (with relevance scoring) | `tailored-resume` | done |
+| 5. Format a resume as a PDF | `resume-format` | done |
+| 6. Write a cover letter, with STAR stories, as a PDF | `cover-letter` | done |
 | 7. Prepare STAR stories for interviews and government postings | STAR skill | planned |
+
+Relevance scoring, once planned as its own skill, is built into `tailored-resume` and `cover-letter`: both rate every requirement of a posting against the database (strong, partial, familiarity only or none) and show you the fit before writing.
 
 ## Getting started
 
@@ -47,25 +48,29 @@ Download this repository and add each folder under `skills/` as a skill:
 - **claude.ai or the desktop app**: in your settings, upload each skill folder (or a zip of it).
 - **Claude Code**: copy each skill folder into `~/.claude/skills/`.
 
-Add `resume-format` as a whole folder, not only its `SKILL.md`: the layout lives in `scripts/render_resume.py`. It needs Python with `reportlab` and `pyyaml`, and the Carlito font (metric-compatible with Calibri). Claude's cloud workspace usually has all three.
+Add `resume-format` and `cover-letter` as whole folders, not only their `SKILL.md`: their layouts live in `scripts/`. They need Python with `reportlab` and `pyyaml`, and the Carlito font (metric-compatible with Calibri). Claude's cloud workspace usually has all three.
 
-### 3. Add your settings (optional)
+### 3. Add the shared rules
+
+Copy `templates/resume-rules.md` into the project as `claude/resume-rules.md`. Every writing skill reads it at the start of each run (evidence rules, bullet and sentence style, the resume schema, target IDs, the applications index and the backup layout) and stops if it is missing. It holds no personal details. Change it only on purpose: the skills follow it over their own instructions.
+
+### 4. Add your settings (optional)
 
 Copy `examples/sample-career-evidence-settings.md` into the project as `claude/career-evidence-settings.md` and fill in your values:
 
 | Setting | What it does |
 |---|---|
-| Private backup repository | After each save, the skills offer to push a snapshot of your personal files here. Create it on GitHub first and make it **private**. The skills check that it is private before every push and refuse otherwise. |
+| Private backup repository | The skills push your personal files here: automatically for every tailored resume and cover letter, and on request for everything else. Create it on GitHub first and make it **private**. The skills check that it is private before every push and refuse otherwise. |
 
 Skip this step and the skills simply keep everything in the project.
 
-### 4. Build your database
+### 5. Build your database
 
 In a chat in the project, ask Claude to run `expertise-interview` and attach your old resume. It goes through your jobs newest first, asks a few questions at a time, and saves `claude/expertise-database.md` after each job. Before each job you choose the depth: full, quick or skip.
 
-To continue later, open a new chat in the project and ask to resume the interview.
+To continue later, open a new chat in the project and ask to resume the interview. Facts that come up in other chats (a clearance still valid, a tool you forgot) can be parked in `claude/expertise-database-pending.md`: ask Claude to add them there, and they are merged at the start of the next interview session.
 
-### 5. Write your resume
+### 6. Write your general resume
 
 Ask Claude to run `generic-resume`. It writes two files:
 
@@ -74,35 +79,69 @@ Ask Claude to run `generic-resume`. It writes two files:
 
 The first run asks for your contact details and a few choices (headline, graduation year, clearances). They are saved in `claude/resume-overrides.md`, so you are not asked again.
 
-### 6. Format it
+### 7. Tailor a resume to a posting or a company
 
-Ask Claude to run `resume-format`. It renders the Markdown into a two-page PDF and checks every page before sending it to you. It never changes your wording, and it refuses to render while a placeholder such as `[email]` is left.
+Ask Claude to run `tailored-resume` with one of:
 
-### 7. Change things
+| Input | Example | Result |
+|---|---|---|
+| A link to a posting | "Tailor my resume to https://careers.example.com/job/12345" | resume aimed at the posting |
+| A pasted posting | posting text, a screenshot, a photo of a flyer, a PDF or Word file | resume aimed at the posting |
+| A company with no posting | "A recruiter from Acme reached out, here is the message" | resume biased toward the company's public signals, keeping your general profile |
 
-Ask Claude in chat, for example "change the second bullet of my latest job to ...". It updates the resume and records the change in the overrides file, so the next run keeps it. If the change is a fact (a number, a date, a role), it goes in the expertise database instead, so every future resume gets it right.
+Before writing, it sends you the target ID, the role as understood, a fit summary (must-haves met strongly, partly or not at all), the main gaps and two or three headline options. A weak fit is said plainly, and a closing date that is close or past is flagged first. Each target gets three docs, `claude/resume-<id>.md`, `claude/resume-<id>-trace.md` and `claude/target-<id>.md` (the brief, reused by the cover letter), plus a row in `claude/applications-index.md`.
+
+The target ID comes from the employer's own requisition number when there is one, for example `acme-r12345`.
+
+### 8. Write a cover letter
+
+Ask Claude to run `cover-letter` for the same company or posting. It takes the same three inputs as `tailored-resume` and reuses the target brief when one exists, so the letter and the resume agree. If there is no tailored resume yet, it uses your generic resume for the header and offers to build the tailored one.
+
+The letter is one page in five paragraphs: an opening, one or two STAR stories for the posting's main criteria, an honest paragraph on any unmet must-haves (only when there are some), and a close. Sentences are short, 10 to 18 words, with no run-ons. Once you approve a letter, record it as your "Model cover letter" Choice in the overrides and later letters match its tone.
+
+### 9. Format and send
+
+Ask Claude to run `resume-format` on the resume you want (generic, or a target by company or ID). It renders a two-page PDF and checks every page before sending it to you. It never changes your wording, and it refuses to render while a placeholder such as `[email]` is left. `cover-letter` renders its own one-page PDF in the same style.
+
+File names say whose document it is, what it is, and which application it belongs to:
+
+- `Alex_Example_Resume.pdf` for the general resume;
+- `Alex_Example_Resume_Acme_R12345.pdf` and `Alex_Example_Cover_Letter_Acme_R12345.pdf` for an application.
+
+Tell Claude when you submit an application (or when it closes) and it updates the status in the applications index: draft, formatted, sent, closed or withdrawn.
+
+### 10. Change things
+
+Ask Claude in chat, for example "change the second bullet of my latest job to ...". It updates the resume and records the change in the overrides file, so the next run keeps it. For a tailored resume or a cover letter, it asks whether the change is for that application only (saved in its target brief) or for every resume. If the change is a fact (a number, a date, a role), it goes in the expertise database instead, so every future resume gets it right.
 
 ## Where your files live
 
 | File in the project | Written by | Holds |
 |---|---|---|
+| `claude/resume-rules.md` | you, from `templates/` | Shared rules every writing skill follows |
 | `claude/expertise-database.md` | `expertise-interview` | Every job, entry, skill and open lead. The only source of evidence. |
-| `claude/resume-generic.md` | `generic-resume` | Resume content, no design |
+| `claude/expertise-database-pending.md` | Claude, when you ask in chat | Confirmed facts and new leads waiting for the next interview session |
+| `claude/resume-generic.md` | `generic-resume` | General resume content, no design |
 | `claude/resume-generic-trace.md` | `generic-resume` | Evidence behind each resume line |
 | `claude/resume-overrides.md` | you, through chat | Contact details, lines you rewrote, banned words, standing choices |
+| `claude/applications-index.md` | `tailored-resume`, `cover-letter` | One row per application, with its status |
+| `claude/target-<id>.md` | `tailored-resume`, `cover-letter` | The posting or company, requirements, fit summary, per-application wording |
+| `claude/resume-<id>.md` and `claude/resume-<id>-trace.md` | `tailored-resume` | Tailored resume, with its relevance map and evidence trace |
+| `claude/cover-letter-<id>.md` | `cover-letter` | Cover letter content, with the evidence behind each paragraph |
 | `claude/career-evidence-settings.md` | you | Private backup repository name |
-| `<First>_<Last>_Resume.pdf` | `resume-format` | The formatted resume, sent to you in chat |
+| PDFs | `resume-format`, `cover-letter` | Sent to you in chat, and copied to the private backup |
 
-The database stores no personal identifiers. Your name and contact details live only in the overrides file.
+The database stores no personal identifiers. Your name and contact details live only in the overrides file. A snapshot of each posting goes only to the private backup, because postings disappear once they close.
 
 ## Design principles
 
-- **Evidence first.** The expertise database is the only source of truth. Every resume bullet cites the entries behind it in a separate trace file.
-- **No overstating.** Each entry records involvement (1 to 5), autonomy and ownership separately. The resume verbs must match: someone who contributed does not get "led".
-- **Honest numbers.** Figures are marked measured or estimate. Estimates become "about" or "over" on the resume. No invented metrics.
+- **Evidence first.** The expertise database is the only source of truth. Every resume bullet and every cover letter paragraph cites the entries behind it.
+- **No overstating.** Each entry records involvement (1 to 5), autonomy and ownership separately. The verbs must match: someone who contributed does not get "led".
+- **Honest numbers.** Figures are marked measured or estimate. Estimates become "about" or "over". No invented metrics.
 - **Honest history.** Rejected, cancelled or shelved work is recorded as such and never presented as delivered.
-- **Content separate from design.** The resume skill outputs structured Markdown. The formatting skill owns the look and never touches the words.
-- **Plain, punchy writing.** Bullets aim for 15 to 18 words, one point each, in plain English.
+- **Honest fit.** A tailored resume uses the posting's words only where the database backs them. Unmet requirements are reported to you as gaps, never hidden behind vague wording, and a cover letter names them plainly when they matter.
+- **Content separate from design.** The writing skills output structured Markdown. The formatting skills own the look and never touch the words.
+- **Plain, punchy writing.** Bullets aim for 15 to 18 words, one point each. Cover letter sentences stay short, with no run-ons.
 - **Your edits survive.** Hand edits and decisions live in an overrides file that every run reads. Wording you rewrote stays word for word, banned words stay out, and settled questions are not asked again.
 - **Private by default, versioned when you want it.** Personal files stay in your Claude project. A private backup repository, if you set one, gives them a history you can diff and roll back. Nothing personal goes to a public repository.
 
@@ -110,21 +149,26 @@ The database stores no personal identifiers. Your name and contact details live 
 
 ```
 skills/
-  expertise-interview/SKILL.md             Career discovery interview that builds the database
-  generic-resume/SKILL.md                  Builds the general-purpose resume from the database
-  resume-format/SKILL.md                   Renders resume Markdown into a two-page PDF
-  resume-format/scripts/render_resume.py   The layout itself (ReportLab, Carlito font)
+  expertise-interview/SKILL.md              Career discovery interview that builds the database
+  generic-resume/SKILL.md                   Builds the general-purpose resume from the database
+  tailored-resume/SKILL.md                  Resume for one posting (link or pasted) or one company
+  resume-format/SKILL.md                    Renders resume Markdown into a two-page PDF
+  resume-format/scripts/render_resume.py    The resume layout (ReportLab, Carlito font)
+  cover-letter/SKILL.md                     One-page cover letter with STAR stories
+  cover-letter/scripts/render_letter.py     The letter layout, matching the resume
+templates/
+  resume-rules.md                           Shared rules, copied into the project as claude/resume-rules.md
 examples/
-  sample-expertise-database.md             A short fictional database showing the format
-  sample-resume-overrides.md               A short fictional overrides file showing the format
-  sample-career-evidence-settings.md       Settings template: private backup repository
+  sample-expertise-database.md              A short fictional database showing the format
+  sample-resume-overrides.md                A short fictional overrides file showing the format
+  sample-career-evidence-settings.md        Settings template: private backup repository
 ```
 
 The skills are generic: nothing in them names an employer, a date or a person. Everything personal comes from your own project files. Layout decisions for your resume, such as which roles get bullets and which become one-line Earlier Experience entries, are recorded as Choices in your overrides file, so they survive every rerun.
 
 ## Privacy
 
-This repository holds only the skills, the instructions and fictional examples. My own database, resumes and settings live in my Claude project and a private backup repository, and yours should too: the skills never push personal files to a public repository. The samples in `examples/` show the same formats with made-up data.
+This repository holds only the skills, the instructions, the shared rules and fictional examples. My own database, resumes, cover letters and settings live in my Claude project and a private backup repository, and yours should too: the skills never push personal files to a public repository. The samples in `examples/` show the same formats with made-up data.
 
 ## License
 
