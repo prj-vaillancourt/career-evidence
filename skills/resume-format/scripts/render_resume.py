@@ -60,14 +60,14 @@ def styles():
     ST["head"] = ParagraphStyle("head", fontName="Carlito", fontSize=12, leading=15, textColor=INK)
     ST["contact"] = ParagraphStyle("contact", fontName="Carlito", fontSize=9, leading=12, textColor=GREY)
     ST["sec"] = ParagraphStyle("sec", fontName="Carlito-Bold", fontSize=11.5, leading=14, textColor=NAVY,
-                               spaceBefore=10, spaceAfter=1)
+                               spaceBefore=10, spaceAfter=1, keepWithNext=1)
     ST["body"] = ParagraphStyle("body", fontName="Carlito", fontSize=10, leading=13.4, textColor=INK)
     ST["skill"] = ParagraphStyle("skill", parent=ST["body"], leftIndent=12)
     ST["job"] = ParagraphStyle("job", fontName="Carlito-Bold", fontSize=10, leading=13.4, textColor=INK)
     ST["date"] = ParagraphStyle("date", fontName="Carlito", fontSize=10, leading=14, textColor=GREY,
                                 alignment=2)
     ST["sub"] = ParagraphStyle("sub", fontName="Carlito-Italic", fontSize=10, leading=13.5,
-                               textColor=GREY, leftIndent=6)
+                               textColor=GREY, leftIndent=6, keepWithNext=1)
     ST["bul"] = ParagraphStyle("bul", parent=ST["body"], leftIndent=19, bulletIndent=8, bulletFontSize=8)
 
 
@@ -179,8 +179,10 @@ def parse_experience(lines):
 
 # ---------- building ----------
 def section(title):
-    return [Paragraph(escape(title.upper()), ST["sec"]),
-            HRFlowable(width="100%", thickness=0.8, color=NAVY, spaceBefore=1, spaceAfter=5)]
+    # heading and rule carry keepWithNext, so a section heading never sits alone at a page bottom
+    rule = HRFlowable(width="100%", thickness=0.8, color=NAVY, spaceBefore=1, spaceAfter=5)
+    rule.keepWithNext = 1
+    return [Paragraph(escape(title.upper()), ST["sec"]), rule]
 
 
 def blist(items):
@@ -294,6 +296,17 @@ def build(front, sec, include_familiar):
             n = n.strip().replace(" - ", " \u2013 ")
             items.append(f"<b>{typo(n)}:</b> {typo(d.strip())}" if d else typo(b))
         story += section("Projects") + blist(items)
+
+    if "Volunteer Experience" in sec:
+        items = []
+        for b in bullets(sec["Volunteer Experience"]):
+            p = [x.strip() for x in b.split("|")]
+            if len(p) >= 4:
+                items.append(f"<b>{typo(p[0])}</b>, {typo(p[1])} ({fmt_range(p[2], compact=True)}): "
+                             f"{typo(lower_first(p[3]))}")
+            else:
+                items.append(typo(b))
+        story += section("Volunteer Experience") + blist(items)
     return story
 
 
