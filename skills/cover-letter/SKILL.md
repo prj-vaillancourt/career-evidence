@@ -16,7 +16,7 @@ It takes the same three modes as the tailored-resume skill, and shares its targe
 | Company | A company name, often with a recruiter's message, and no posting | biased: a letter of interest that leans on the company's signals |
 | Existing target | A company, role or target ID already in the applications index | reuses its brief |
 
-Model letter: if the overrides have a "Model cover letter" Choice, read that letter and match its shape, tone and sentence length. When the user approves a letter and none is set, offer in one line to record it there.
+Model letter: if the overrides have a "Model cover letter" Choice, read that letter and match its shape, tone and sentence length. Where the model letter and a Choice disagree (for example the model has a gaps paragraph), the Choice wins. When the user approves a letter and none is set, offer in one line to record it there.
 
 ## Inputs
 
@@ -55,7 +55,7 @@ When there is no tailored resume for the target, say so in one line and offer to
 6. Save the Markdown to the project as `claude/cover-letter-<id>.md`.
 7. Render the PDF (below), look at it, and send it with SendUserFile.
 8. Push to the private backup automatically, as for tailored resumes: `applications/<id>/cover-letter.md`, the PDF in `applications/<id>/`, and for a new target its `target.md`, `posting.md` snapshot and the index as `applications/README.md`. Report the commit in one line.
-9. In the reply: which stories were used and for which criterion, what was cut, and anything the user should check (for example an assumption). Do not paste the letter back into the chat.
+9. In the reply: which stories were used and for which criterion, what was cut, and anything the user should check (for example an assumption). List the unmet must-haves from the fit summary as interview preparation, since the letter does not raise them. Do not paste the letter back into the chat.
 
 ## Shape
 
@@ -64,7 +64,7 @@ One page, about 330 to 400 words of body text, five paragraphs:
 1. Opening (3 to 4 sentences): the role by its exact title, identity and years, one line of the most relevant experience, and what draws the user to the role. No "I am writing to express my interest". In company mode with no posting, name the likely role or team ("your platform team") and how the contact came about (a recruiter's message, a referral), without guessing a title the company has not used.
 2. STAR story for the first main criterion (6 to 8 short sentences). Lead with a one-sentence claim ("I have built team training from scratch."), then the situation, the task, what the user did, and the result.
 3. STAR story for the second main criterion, same shape. If only one story fits, use this paragraph for supporting evidence instead (two or three related achievements, each traced).
-4. Gaps, only when the fit summary lists must-haves that are not met: name them plainly in two sentences, then say what the user brings instead. Opens with "I want to be open about my background." or similar. Omit this paragraph for a strong fit.
+4. Another strength: a third must-have or responsibility the target asks for, backed by entries (for example AI tooling, leadership or a supporting achievement). Never a gaps paragraph by default: the letter's job is to get the user an interview, and unmet requirements are discussed there. Do not hide a gap with misleading wording either. The letter simply does not raise it. Write a gaps paragraph only when the user asks for one, or when the overrides' Choices say to.
 5. Close (2 to 3 sentences): languages and clearances when the posting asks, then one line asking for a conversation, naming the employer's program or team.
 
 Salutation "Dear Hiring Committee," unless the posting names a person or team. Sign-off "Sincerely," then the name with credentials. The employer may be named (unlike in the resume summary).

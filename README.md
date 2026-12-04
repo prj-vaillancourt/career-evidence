@@ -23,9 +23,12 @@ This project separates the two jobs:
 | 4. Write a resume for one posting or company (with relevance scoring) | `tailored-resume` | done |
 | 5. Format a resume as a PDF | `resume-format` | done |
 | 6. Write a cover letter, with STAR stories, as a PDF | `cover-letter` | done |
-| 7. Prepare STAR stories for interviews and government postings | STAR skill | planned |
+| 7. Take a job lead end to end: pick roles, close gaps, resume, reply, letter, tracking | `apply` | done |
+| 8. Prepare STAR stories for interviews and government postings | STAR skill | planned |
 
 Relevance scoring, once planned as its own skill, is built into `tailored-resume` and `cover-letter`: both rate every requirement of a posting against the database (strong, partial, familiarity only or none) and show you the fit before writing.
+
+The skills prepare. You send. No skill ever sends an email or message, submits an application form or shares a file with an employer on your behalf.
 
 ## Getting started
 
@@ -72,10 +75,12 @@ To continue later, open a new chat in the project and ask to resume the intervie
 
 ### 6. Write your general resume
 
-Ask Claude to run `generic-resume`. It writes two files:
+Ask Claude to run `generic-resume`. It comes in two lengths, each with a trace file showing which database entries back each line:
 
-- `claude/resume-generic.md`: the resume content in a plain Markdown schema (`resume-md/1`).
-- `claude/resume-generic-trace.md`: which database entries back each line.
+- `claude/resume-generic.md` (short): exactly two pages, for most uses.
+- `claude/resume-generic-long.md` (long): up to four pages, with more of your history, and room for projects and volunteer work. Some fields expect senior candidates to send three or four pages.
+
+Both use a plain Markdown schema (`resume-md/1`), with traces in `claude/resume-generic-trace.md` and `claude/resume-generic-long-trace.md`.
 
 The first run asks for your contact details and a few choices (headline, graduation year, clearances). They are saved in `claude/resume-overrides.md`, so you are not asked again.
 
@@ -89,6 +94,8 @@ Ask Claude to run `tailored-resume` with one of:
 | A pasted posting | posting text, a screenshot, a photo of a flyer, a PDF or Word file | resume aimed at the posting |
 | A company with no posting | "A recruiter from Acme reached out, here is the message" | resume biased toward the company's public signals, keeping your general profile |
 
+A tailored resume is 2 to 4 pages. Its length follows how much of your evidence is relevant: every relevant entry goes in, and nothing relevant is cut to save space.
+
 Before writing, it sends you the target ID, the role as understood, a fit summary (must-haves met strongly, partly or not at all), the main gaps and two or three headline options. A weak fit is said plainly, and a closing date that is close or past is flagged first. Each target gets three docs, `claude/resume-<id>.md`, `claude/resume-<id>-trace.md` and `claude/target-<id>.md` (the brief, reused by the cover letter), plus a row in `claude/applications-index.md`.
 
 The target ID comes from the employer's own requisition number when there is one, for example `acme-r12345`.
@@ -97,20 +104,33 @@ The target ID comes from the employer's own requisition number when there is one
 
 Ask Claude to run `cover-letter` for the same company or posting. It takes the same three inputs as `tailored-resume` and reuses the target brief when one exists, so the letter and the resume agree. If there is no tailored resume yet, it uses your generic resume for the header and offers to build the tailored one.
 
-The letter is one page in five paragraphs: an opening, one or two STAR stories for the posting's main criteria, an honest paragraph on any unmet must-haves (only when there are some), and a close. Sentences are short, 10 to 18 words, with no run-ons. Once you approve a letter, record it as your "Model cover letter" Choice in the overrides and later letters match its tone.
+The letter is one page in five paragraphs: an opening, one or two STAR stories for the posting's main criteria, another strength the posting asks for, and a close. It does not raise unmet must-haves (the letter's job is to get you an interview) and never hides them behind vague wording either. They are listed for you as interview preparation instead. Ask for a gaps paragraph if you want one. Sentences are short, 10 to 18 words, with no run-ons. Once you approve a letter, record it as your "Model cover letter" Choice in the overrides and later letters match its tone.
 
-### 9. Format and send
+### 9. Format
 
-Ask Claude to run `resume-format` on the resume you want (generic, or a target by company or ID). It renders a two-page PDF and checks every page before sending it to you. It never changes your wording, and it refuses to render while a placeholder such as `[email]` is left. `cover-letter` renders its own one-page PDF in the same style.
+Ask Claude to run `resume-format` on the resume you want (generic, or a target by company or ID). It renders the PDF and checks every page before giving it to you: the page count against the resume's `page_target` (two for the short generic, up to four for the long generic and tailored resumes), and that no heading sits alone at the bottom of a page. It never changes your wording, and it refuses to render while a placeholder such as `[email]` is left. `cover-letter` renders its own one-page PDF in the same style.
 
 File names say whose document it is, what it is, and which application it belongs to:
 
-- `Alex_Example_Resume.pdf` for the general resume;
+- `Alex_Example_Resume.pdf` and `Alex_Example_Resume_Detailed.pdf` for the short and long general resume;
 - `Alex_Example_Resume_Acme_R12345.pdf` and `Alex_Example_Cover_Letter_Acme_R12345.pdf` for an application.
 
-Tell Claude when you submit an application (or when it closes) and it updates the status in the applications index: draft, formatted, sent, closed or withdrawn.
+You send the application yourself. Tell Claude when you have (or when it closes) and it updates the status in the applications index: draft, formatted, sent, closed or withdrawn.
 
-### 10. Change things
+### 10. Take a lead end to end
+
+When a contact writes to you, or you find a company or posting, ask Claude to run `apply` with the message, link or posting. It runs the whole lead and calls the other skills as it goes:
+
+1. Finds every open role, including careers pages whose listings load with JavaScript (it looks for the job board behind the page).
+2. Rates each role (strong fit, stretch or skip) and asks which to pursue.
+3. Asks about small gaps (a tool you probably used but never recorded) and records the answers in the database before they reach a resume.
+4. Builds the tailored resume and PDF, takes your edits, and records them.
+5. Drafts a reply to your contact, and a cover letter and answers to screening questions if you want them.
+6. Tracks the application and the contact in `claude/recruiting-notes.md`.
+
+It ends with what is ready for you to send and the honest gaps to prepare for the interview. It never sends anything: replies are drafts, forms are yours to fill in, and an application is marked sent only once you say so. With a deadline, it does the resume and PDF first.
+
+### 11. Change things
 
 Ask Claude in chat, for example "change the second bullet of my latest job to ...". It updates the resume and records the change in the overrides file, so the next run keeps it. For a tailored resume or a cover letter, it asks whether the change is for that application only (saved in its target brief) or for every resume. If the change is a fact (a number, a date, a role), it goes in the expertise database instead, so every future resume gets it right.
 
@@ -123,13 +143,15 @@ Ask Claude in chat, for example "change the second bullet of my latest job to ..
 | `claude/expertise-database-pending.md` | Claude, when you ask in chat | Confirmed facts and new leads waiting for the next interview session |
 | `claude/resume-generic.md` | `generic-resume` | General resume content, no design |
 | `claude/resume-generic-trace.md` | `generic-resume` | Evidence behind each resume line |
+| `claude/resume-generic-long.md` and its trace | `generic-resume` | Long general resume (up to four pages) |
 | `claude/resume-overrides.md` | you, through chat | Contact details, lines you rewrote, banned words, standing choices |
 | `claude/applications-index.md` | `tailored-resume`, `cover-letter` | One row per application, with its status |
 | `claude/target-<id>.md` | `tailored-resume`, `cover-letter` | The posting or company, requirements, fit summary, per-application wording |
 | `claude/resume-<id>.md` and `claude/resume-<id>-trace.md` | `tailored-resume` | Tailored resume, with its relevance map and evidence trace |
 | `claude/cover-letter-<id>.md` | `cover-letter` | Cover letter content, with the evidence behind each paragraph |
+| `claude/recruiting-notes.md` | `apply` | Contacts, what each said and what was prepared, follow-ups |
 | `claude/career-evidence-settings.md` | you | Private backup repository name |
-| PDFs | `resume-format`, `cover-letter` | Sent to you in chat, and copied to the private backup |
+| PDFs | `resume-format`, `cover-letter` | Given to you in chat, and copied to the private backup |
 
 The database stores no personal identifiers. Your name and contact details live only in the overrides file. A snapshot of each posting goes only to the private backup, because postings disappear once they close.
 
@@ -141,7 +163,8 @@ The database stores no personal identifiers. Your name and contact details live 
 - **Honest history.** Rejected, cancelled or shelved work is recorded as such and never presented as delivered.
 - **Honest fit.** A tailored resume uses the posting's words only where the database backs them. Unmet requirements are reported to you as gaps, never hidden behind vague wording, and a cover letter names them plainly when they matter.
 - **Content separate from design.** The writing skills output structured Markdown. The formatting skills own the look and never touch the words.
-- **Plain, punchy writing.** Bullets aim for 15 to 18 words, one point each. Cover letter sentences stay short, with no run-ons.
+- **Plain, punchy writing.** Bullets aim for 15 to 18 words, one point each, with lengths and opening verbs varied within each role so the resume does not read as machine-made. Cover letter sentences stay short, with no run-ons.
+- **You stay in control.** The skills prepare files and draft messages. They never send, submit or share anything on your behalf.
 - **Your edits survive.** Hand edits and decisions live in an overrides file that every run reads. Wording you rewrote stays word for word, banned words stay out, and settled questions are not asked again.
 - **Private by default, versioned when you want it.** Personal files stay in your Claude project. A private backup repository, if you set one, gives them a history you can diff and roll back. Nothing personal goes to a public repository.
 
@@ -152,10 +175,11 @@ skills/
   expertise-interview/SKILL.md              Career discovery interview that builds the database
   generic-resume/SKILL.md                   Builds the general-purpose resume from the database
   tailored-resume/SKILL.md                  Resume for one posting (link or pasted) or one company
-  resume-format/SKILL.md                    Renders resume Markdown into a two-page PDF
+  resume-format/SKILL.md                    Renders resume Markdown into a PDF (2 to 4 pages)
   resume-format/scripts/render_resume.py    The resume layout (ReportLab, Carlito font)
   cover-letter/SKILL.md                     One-page cover letter with STAR stories
   cover-letter/scripts/render_letter.py     The letter layout, matching the resume
+  apply/SKILL.md                            Runs a job lead end to end, calling the skills above; never sends
 templates/
   resume-rules.md                           Shared rules, copied into the project as claude/resume-rules.md
 examples/
