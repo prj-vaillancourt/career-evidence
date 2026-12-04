@@ -114,10 +114,10 @@ Section shapes and budgets come from the rules doc. Within them:
 - Headline: role plus 2-3 themes from the target's top requirements that the evidence supports. Offer 2-3 options.
 - Summary: same shape as the rules doc, with themes and the distinguishing trait chosen for the target. Never name the target company (that belongs in a cover letter).
 - Core Skills: groups and skills the target asks for first, in the target's names where they mean the same thing. Drop skills that only crowd the list for this target.
-- Experience: keep the layout from Choices, but move bullet counts within each range toward the more relevant employers, and put the most relevant bullets first within each employer. Theme sub-headings for a long tenure may be renamed or reordered to fit the target, as long as each still describes its bullets truthfully.
-- Credentials, Projects, Languages: include when relevant. If the target mentions clearance or government work, ask the user whether any clearance status has changed.
+- Experience: keep the layout from Choices. Include every entry relevant to the target, and put the most relevant bullets first within each employer. Theme sub-headings for a long tenure may be renamed or reordered to fit the target, as long as each still describes its bullets truthfully.
+- Credentials, Projects, Languages: include when relevant. Sections the overrides' Choices require in every resume (for example Volunteer Experience) are always included. If the target mentions clearance or government work, ask the user whether any clearance status has changed.
 - Locale: from Choices. If the posting is in another country, ask once whether to use that country's conventions and record the answer in the brief.
-- Budget: a tailored resume is often shorter than the generic one. When trimming, cut the least relevant bullets first, not the oldest.
+- Length: follows relevance, 2 to 4 pages (rules doc, sections 3 and 6). Never cut relevant evidence to save space. Cut only lines that are not relevant to the target, or that repeat a point another bullet makes, and never add irrelevant lines to fill a page.
 
 ## Process
 

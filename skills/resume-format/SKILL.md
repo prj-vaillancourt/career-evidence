@@ -1,11 +1,11 @@
 ---
 name: resume-format
-description: Turn the user's unformatted resume Markdown (resume-md/1, such as claude/resume-generic.md) into their approved two-page PDF layout. Use when asked to format, render or export a resume as a PDF.
+description: Turn the user's unformatted resume Markdown (resume-md/1, such as claude/resume-generic.md) into their approved PDF layout (2 to 4 pages, per the resume's page_target). Use when asked to format, render or export a resume as a PDF.
 ---
 
 # Resume format
 
-Renders a resume Markdown file into the user's approved PDF layout (approved 2026-12-03). Content comes only from the Markdown file. This skill never writes or rewords resume content; the generic-resume skill and the overrides file own the words.
+Renders a resume Markdown file into the user's approved PDF layout (approved 2026-12-03). The page count comes from the resume's `page_target`: exactly 2 for the short generic resume, up to 4 for the long generic and tailored resumes. Content comes only from the Markdown file. This skill never writes or rewords resume content; the generic-resume skill and the overrides file own the words.
 
 ## Inputs
 
